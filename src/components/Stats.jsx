@@ -1,0 +1,25 @@
+const stats = [
+  { value: '98%',   label: 'Student Satisfaction' },
+  { value: '1.2M',  label: 'Tests Completed'       },
+  { value: '450+',  label: 'Partner Institutions'  },
+  { value: '25k+',  label: 'Career Mentors'        },
+]
+
+export default function Stats() {
+  return (
+    <section className="bg-primary py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-4">
+          {stats.map(s => (
+            <div key={s.label} className="text-center">
+              <p className="text-accent text-4xl lg:text-5xl font-black mb-2 tracking-tight">
+                {s.value}
+              </p>
+              <p className="text-white/60 text-sm font-medium">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
