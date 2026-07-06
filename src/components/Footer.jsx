@@ -1,4 +1,11 @@
-const platform = ['Vocational Test', 'University Search', 'Scholarship Finder', 'Career Insights']
+import { Link } from 'react-router-dom'
+
+const platform = [
+  { label: 'Vocational Test', to: '/test' },
+  { label: 'University Search' },
+  { label: 'Scholarship Finder' },
+  { label: 'Career Insights' },
+]
 const company  = ['About Us', 'Contact', 'Partners', 'Careers']
 const support  = ['Help Center', 'Privacy Policy', 'Terms of Service', 'Cookie Policy']
 
@@ -26,10 +33,16 @@ export default function Footer() {
             <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Platform</h4>
             <ul className="space-y-3">
               {platform.map(item => (
-                <li key={item}>
-                  <a href="#" className="text-muted text-sm hover:text-primary transition-colors duration-150">
-                    {item}
-                  </a>
+                <li key={item.label}>
+                  {item.to ? (
+                    <Link to={item.to} className="text-muted text-sm hover:text-primary transition-colors duration-150">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a href="#" className="text-muted text-sm hover:text-primary transition-colors duration-150">
+                      {item.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

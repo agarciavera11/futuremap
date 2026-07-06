@@ -7,4 +7,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  assetsInclude: ['**/*.jfif'],
+  server: {
+    port: Number(process.env.PORT) || 5173,
+  },
 })

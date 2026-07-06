@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function TabletMockup() {
   return (
     <div className="relative w-72 mx-auto">
@@ -76,7 +78,7 @@ function TabletMockup() {
             <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <span className="text-xs font-semibold text-primary whitespace-nowrap">Test Verified</span>
+        <span className="text-xs font-semibold text-primary whitespace-nowrap">Verificado</span>
       </div>
 
       {/* Matching career card */}
@@ -91,13 +93,13 @@ function TabletMockup() {
               </svg>
             </div>
             <div>
-              <p className="text-primary font-bold text-sm leading-tight">Matching Career</p>
-              <p className="text-muted text-xs mt-0.5">Software Engineering</p>
+              <p className="text-primary font-bold text-sm leading-tight">Carrera Afín</p>
+              <p className="text-muted text-xs mt-0.5">Ingeniería de Software</p>
             </div>
           </div>
           <div className="text-right">
             <p className="text-accent font-black text-2xl leading-tight">98%</p>
-            <p className="text-muted text-xs mt-0.5">Match Score</p>
+            <p className="text-muted text-xs mt-0.5">Resultado</p>
           </div>
         </div>
       </div>
@@ -108,7 +110,7 @@ function TabletMockup() {
 export default function Hero() {
   return (
     <section className="min-h-screen pt-20 pb-20 bg-surface flex items-center">
-      <div className="max-w-6xl mx-auto px-6 w-full">
+      <div className="max-w-7xl mx-auto px-6 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-20">
 
           {/* ── Left: text ── */}
@@ -119,34 +121,31 @@ export default function Hero() {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="#C4892A">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
               </svg>
-              <span className="text-primary text-sm font-medium">Trusted by 50,000+ Students</span>
+              <span className="text-primary text-sm font-medium">Con la confianza de 50,000+ estudiantes</span>
             </div>
 
             {/* Heading */}
             <h1 className="text-5xl md:text-6xl font-black text-primary leading-[1.08] tracking-tight mb-6">
-              Discover your{' '}
-              <span className="text-accent">professional path</span>{' '}
-              with clarity.
+              Descubre tu{' '}
+              <span className="text-accent">camino profesional</span>{' '}
+              con claridad.
             </h1>
 
             {/* Body */}
             <p className="text-muted text-lg leading-relaxed mb-10 max-w-[430px]">
-              Navigate your academic future with data-driven insights. Our expert-designed
-              vocational test bridges the gap between your talents and tomorrow's career
-              opportunities.
+              Guía tu futuro académico con información basada en datos.
+              Nuestra prueba vocacional cierra la brecha entre tus talentos
+              y las oportunidades laborales del mañana.
             </p>
 
-            {/* CTA buttons */}
+            {/* CTA button */}
             <div className="flex flex-wrap items-center gap-4 mb-9">
-              <button className="bg-primary text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-3 hover:bg-primary/90 active:scale-95 transition-all duration-150 shadow-lg shadow-primary/20">
-                Start Test
+              <Link to="/test" className="bg-primary text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-3 hover:bg-primary/90 active:scale-95 transition-all duration-150 shadow-lg shadow-primary/20">
+                Empieza un Test
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
-              </button>
-              <button className="bg-white text-primary font-bold px-8 py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 active:scale-95 transition-all duration-150 shadow-sm">
-                Learn More
-              </button>
+              </Link>
             </div>
 
             {/* Trust signals */}
@@ -157,7 +156,7 @@ export default function Hero() {
                     <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <span className="text-sm text-muted font-medium">Expertly Endorsed</span>
+                <span className="text-sm text-muted font-medium">Avalado por Expertos</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
@@ -166,7 +165,7 @@ export default function Hero() {
                     <path d="M4 5V3.5a2 2 0 1 1 4 0V5" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
                   </svg>
                 </div>
-                <span className="text-sm text-muted font-medium">Total Privacy</span>
+                <span className="text-sm text-muted font-medium">Privacidad Total</span>
               </div>
             </div>
           </div>

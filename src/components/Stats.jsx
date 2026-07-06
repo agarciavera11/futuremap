@@ -1,8 +1,8 @@
 const stats = [
-  { value: '98%',   label: 'Student Satisfaction' },
-  { value: '1.2M',  label: 'Tests Completed'       },
-  { value: '450+',  label: 'Partner Institutions'  },
-  { value: '25k+',  label: 'Career Mentors'        },
+  { value: '98%',   label: 'Satisfacción Estudiantil' },
+  { value: '1.2M',  label: 'Tests Copletados'       },
+  { value: '450+',  label: 'instituciones Asociadas'  },
+  { value: '25k+',  label: 'Mentores de Carrera'        },
 ]
 
 export default function Stats() {

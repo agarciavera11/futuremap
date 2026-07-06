@@ -1,19 +1,22 @@
-import Navbar   from './components/Navbar'
-import Hero     from './components/Hero'
-import Features from './components/Features'
-import Stats    from './components/Stats'
-import CTA      from './components/CTA'
-import Footer   from './components/Footer'
+import { Routes, Route } from 'react-router-dom'
+import Landing            from './pages/Landing'
+import TestVocacional     from './pages/TestVocacional'
+import AnalizandoPerfil   from './pages/AnalizandoPerfil'
+import Resultados         from './pages/Resultados'
+import Carreras           from './pages/Carreras'
+import DetalleCarrera     from './pages/DetalleCarrera'
+import UniversidadPrograma from './pages/UniversidadPrograma'
 
 export default function App() {
   return (
-    <div className="min-h-screen font-sans">
-      <Navbar />
-      <Hero />
-      <Features />
-      <Stats />
-      <CTA />
-      <Footer />
-    </div>
+    <Routes>
+      <Route path="/"                              element={<Landing />} />
+      <Route path="/test"                          element={<TestVocacional />} />
+      <Route path="/test/analizando"                element={<AnalizandoPerfil />} />
+      <Route path="/resultados"                     element={<Resultados />} />
+      <Route path="/carreras"                       element={<Carreras />} />
+      <Route path="/carreras/:id"                   element={<DetalleCarrera />} />
+      <Route path="/carreras/:careerId/:universityId" element={<UniversidadPrograma />} />
+    </Routes>
   )
 }

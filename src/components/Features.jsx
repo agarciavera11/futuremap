@@ -9,9 +9,9 @@ const features = [
         <line x1="18.5" y1="18.5" x2="21" y2="21" strokeWidth="2.2"/>
       </svg>
     ),
-    title: 'Profile Analysis',
+    title: 'Análisis de Perfil',
     description:
-      'Deep dive into your personality, interests, and cognitive strengths through our interactive psychometric assessment.',
+      'Profundiza en tu personalidad, intereses y fortalezas cognitivas a través de nuestra evaluación psicométrica interactiva.',
   },
   {
     bg: '#C4892A',
@@ -26,9 +26,9 @@ const features = [
         <line x1="19.5" y1="12" x2="22" y2="12" stroke="white" strokeWidth="1.6" strokeLinecap="round"/>
       </svg>
     ),
-    title: 'Discovery',
+    title: 'Descubre',
     description:
-      'Receive a curated list of career paths that align perfectly with your unique profile and long-term aspirations.',
+      'Recibe una lista personalizada de trayectorias profesionales que se alinean perfectamente con su perfil único y sus aspiraciones a largo plazo.',
   },
   {
     bg: '#0D2B45',
@@ -38,23 +38,9 @@ const features = [
         <polyline points="16 7 22 7 22 13"/>
       </svg>
     ),
-    title: 'Trends',
+    title: 'Tendencias',
     description:
-      'Explore real-world market data, salary expectations, and future growth potential for each recommended field.',
-  },
-  {
-    bg: '#C4892A',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3"  y="13" width="4" height="8" rx="1" fill="white" fillOpacity="0.25"/>
-        <rect x="9"  y="8"  width="4" height="13" rx="1" fill="white" fillOpacity="0.25"/>
-        <rect x="15" y="4"  width="4" height="17" rx="1" fill="white" fillOpacity="0.25"/>
-        <line x1="2" y1="21" x2="22" y2="21"/>
-      </svg>
-    ),
-    title: 'Roadmap',
-    description:
-      'Get a step-by-step educational plan, university suggestions, and skill-building milestones for your path.',
+      'Explora datos reales del mercado, expectativas salariales y potencial de crecimiento futuro para cada sector recomendado.',
   },
 ]
 
@@ -75,7 +61,7 @@ export default function Features() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {features.map(f => (
             <div key={f.title} className="flex flex-col">
               <div
