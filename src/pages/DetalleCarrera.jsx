@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { getCareerById } from '../data/careers'
 import { getUniversitiesForCareer } from '../data/universities'
+import { getUniversityCareerProgram } from '../data/universityPrograms'
 
 export default function DetalleCarrera() {
   const { id } = useParams()
@@ -147,9 +148,17 @@ export default function DetalleCarrera() {
             <p className="text-muted text-sm mb-8">Cada universidad tiene su propio foro con opiniones de estudiantes y egresados verificados.</p>
             {universities.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {universities.map(uni => (
-                  <UniversityCard key={uni.id} university={uni} careerId={career.id} />
-                ))}
+                {universities.map(uni => {
+                  const program = getUniversityCareerProgram(uni.id, career.id)
+                  return (
+                    <UniversityCard
+                      key={uni.id}
+                      university={uni}
+                      careerId={career.id}
+                      rating={program?.rating}
+                    />
+                  )
+                })}
               </div>
             ) : (
               <p className="text-muted">Aún no tenemos universidades registradas para esta carrera.</p>
@@ -163,7 +172,7 @@ export default function DetalleCarrera() {
   )
 }
 
-function UniversityCard({ university, careerId }) {
+function UniversityCard({ university, careerId, rating }) {
   return (
     <Link
       to={`/carreras/${careerId}/${university.id}`}
@@ -188,9 +197,18 @@ function UniversityCard({ university, careerId }) {
       <div className="p-4">
         <h3 className="text-primary font-bold leading-snug mb-0.5">{university.name}</h3>
         <p className="text-muted text-sm mb-2">{university.city}</p>
-        <p className="text-xs text-muted">
+        <p className="text-xs text-muted mb-2">
           Aceptación <span className="text-accent font-bold">{university.acceptance}%</span>
         </p>
+        {rating && (
+          <div className="flex items-center gap-1.5 text-xs text-muted pt-2 border-t border-gray-100">
+            <span className="text-accent font-bold">{rating.average}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#C4892A" stroke="#C4892A" strokeWidth="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span className="text-green-600 font-semibold">{rating.total} opiniones</span>
+          </div>
+        )}
       </div>
     </Link>
   )
