@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'Inicio',          to: '/' },
   { label: 'Test Vocacional', to: '/test' },
   { label: 'Carreras',        to: '/carreras' },
+  { label: 'Comunidad',       to: '/carreras' },
 ]
 
 export default function Navbar() {
