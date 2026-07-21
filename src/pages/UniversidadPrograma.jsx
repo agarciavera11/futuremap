@@ -226,8 +226,28 @@ function ForoTab({ rating, testimonials }) {
         <div className="bg-primary rounded-2xl p-6 text-white">
           <h3 className="font-bold mb-2">Comunidad Verificada</h3>
           <p className="text-white/70 text-sm leading-relaxed mb-4">
-            Todas las reseñas son de estudiantes con matrícula vigente o egresados con título validado.
+            Todas las reseñas provienen de personas reales. Así verificamos su identidad:
           </p>
+          <ul className="space-y-3 mb-4">
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Matrícula vigente verificada con la institución</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Título validado por la universidad (para egresados)</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Reseñas moderadas por nuestro equipo antes de publicarse</span>
+            </li>
+          </ul>
           <div className="flex -space-x-2">
             {AVATAR_COLORS.map((color, i) => (
               <div
