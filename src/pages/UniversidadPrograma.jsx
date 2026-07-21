@@ -192,6 +192,22 @@ function MallaTab({ curriculum }) {
 }
 
 function ForoTab({ rating, testimonials }) {
+  const [showForm, setShowForm] = useState(false)
+  const [formRating, setFormRating] = useState(0)
+  const [formText, setFormText] = useState('')
+  const [formSent, setFormSent] = useState(false)
+
+  const handleSubmitTestimonial = () => {
+    if (!formRating || !formText.trim()) return
+    setFormSent(true)
+    setTimeout(() => {
+      setFormSent(false)
+      setShowForm(false)
+      setFormRating(0)
+      setFormText('')
+    }, 2500)
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -218,7 +234,10 @@ function ForoTab({ rating, testimonials }) {
               </div>
             ))}
           </div>
-          <button className="w-full border border-gray-200 rounded-xl py-2.5 text-sm font-semibold text-primary hover:bg-surface transition-colors flex items-center justify-center gap-2">
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="w-full border border-gray-200 rounded-xl py-2.5 text-sm font-semibold text-primary hover:bg-surface transition-colors flex items-center justify-center gap-2"
+          >
             <DocIcon color="#0D2B45" /> Dejar un testimonio
           </button>
         </div>
@@ -264,6 +283,60 @@ function ForoTab({ rating, testimonials }) {
           </div>
         </div>
       </div>
+
+      {showForm && (
+        <div className="lg:col-span-3 bg-white rounded-2xl border border-gray-100 p-6">
+          {formSent ? (
+            <div className="text-center py-6">
+              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <p className="text-green-700 font-bold">Testimonio enviado</p>
+              <p className="text-green-600/70 text-sm mt-1">Aparecerá tras moderación. ¡Gracias!</p>
+            </div>
+          ) : (
+            <>
+              <h4 className="font-bold text-primary mb-3">Deja tu testimonio</h4>
+              <div className="mb-3">
+                <p className="text-xs text-muted mb-1.5">Tu calificación:</p>
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map(n => (
+                    <button
+                      key={n}
+                      onClick={() => setFormRating(n)}
+                      className="transition-colors"
+                    >
+                      <Stars value={n <= formRating ? n : 0} size={18} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <textarea
+                value={formText}
+                onChange={e => setFormText(e.target.value)}
+                rows={3}
+                placeholder="Cuéntanos tu experiencia con esta carrera..."
+                className="w-full border border-gray-200 rounded-xl p-3 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30 resize-none"
+              />
+              <div className="flex justify-end gap-2 mt-3">
+                <button
+                  onClick={() => { setShowForm(false); setFormRating(0); setFormText('') }}
+                  className="px-4 py-2 rounded-xl text-sm text-muted hover:text-primary transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleSubmitTestimonial}
+                  disabled={!formRating || !formText.trim()}
+                  className="px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40"
+                >
+                  Enviar
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       <div className="lg:col-span-2">
         <div className="flex items-center justify-between mb-5">
