@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 function TabletMockup() {
   return (
     <div className="relative w-72 mx-auto">
