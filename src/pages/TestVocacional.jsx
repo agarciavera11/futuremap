@@ -49,6 +49,7 @@ export default function TestVocacional() {
     next[index] = value
     setAnswers(next)
     saveProgress(next)
+    if (document.activeElement) document.activeElement.blur()
 
     setTimeout(() => {
       if (index === total - 1) setFinished(true)
