@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 
 const platform = [
   { label: 'Vocational Test', to: '/test' },
-  { label: 'University Search' },
-  { label: 'Scholarship Finder' },
+  { label: 'University Search', to: '/carreras' },
+  { label: 'Comunidad', to: '/carreras' },
   { label: 'Career Insights' },
 ]
 const company  = ['About Us', 'Contact', 'Partners', 'Careers']

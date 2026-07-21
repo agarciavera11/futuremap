@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link, Navigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
@@ -8,7 +8,9 @@ const AVATAR_COLORS = ['#0D2B45', '#C4892A', '#2F6F5E', '#7A4FA0']
 
 export default function UniversidadPrograma() {
   const { careerId, universityId } = useParams()
-  const [tab, setTab] = useState('malla')
+  const [searchParams] = useSearchParams()
+  const initialTab = searchParams.get('tab') === 'foro' ? 'foro' : 'malla'
+  const [tab, setTab] = useState(initialTab)
 
   const program = getUniversityCareerProgram(universityId, careerId)
   if (!program) {
