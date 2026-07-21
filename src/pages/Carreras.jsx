@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import CareerImage from '../components/CareerImage'
 import { CATEGORIES, CAREERS } from '../data/careers'
+import { useBookmarks } from '../context/BookmarksContext'
 
 const CATEGORY_ICONS = {
   tech: BulbIcon,
@@ -111,6 +112,9 @@ export default function Carreras() {
 }
 
 function CareerCatalogCard({ career }) {
+  const { isBookmarked, toggleBookmark } = useBookmarks()
+  const saved = isBookmarked(career.id)
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
       <div className="h-36">
@@ -125,8 +129,12 @@ function CareerCatalogCard({ career }) {
         <p className="text-muted text-sm leading-relaxed mb-4 flex-1">{career.tagline}</p>
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
           <Link to={`/carreras/${career.id}`} className="text-primary text-sm font-semibold hover:underline">Detalles</Link>
-          <button aria-label="Guardar" className="text-muted hover:text-primary transition-colors">
-            <BookmarkIcon />
+          <button
+            aria-label={saved ? 'Quitar de guardados' : 'Guardar'}
+            onClick={() => toggleBookmark(career.id)}
+            className={`transition-colors ${saved ? 'text-accent' : 'text-muted hover:text-primary'}`}
+          >
+            <BookmarkIcon filled={saved} />
           </button>
         </div>
       </div>
@@ -143,9 +151,9 @@ function SearchIcon() {
   )
 }
 
-function BookmarkIcon() {
+function BookmarkIcon({ filled }) {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
     </svg>
   )
