@@ -275,7 +275,7 @@ function ForoTab({ rating, testimonials }) {
         </div>
         <div className="space-y-4">
           {testimonials.map((t, i) => (
-            <TestimonialCard key={i} testimonial={t} />
+            <TestimonialCard key={i} testimonial={t} index={i} />
           ))}
         </div>
       </div>
@@ -283,11 +283,34 @@ function ForoTab({ rating, testimonials }) {
   )
 }
 
-function TestimonialCard({ testimonial }) {
+function TestimonialCard({ testimonial, index }) {
   const initial = testimonial.role.trim().charAt(0).toUpperCase()
   const [showReply, setShowReply] = useState(false)
   const [replyText, setReplyText] = useState('')
   const [sent, setSent] = useState(false)
+  const [helpfulCount, setHelpfulCount] = useState(testimonial.helpful)
+  const [voted, setVoted] = useState(() => {
+    try {
+      const votes = JSON.parse(localStorage.getItem('fm_helpful_votes') || '[]')
+      return votes.includes(index)
+    } catch { return false }
+  })
+
+  const toggleHelpful = () => {
+    try {
+      const votes = JSON.parse(localStorage.getItem('fm_helpful_votes') || '[]')
+      if (voted) {
+        const next = votes.filter(i => i !== index)
+        localStorage.setItem('fm_helpful_votes', JSON.stringify(next))
+        setHelpfulCount(c => c - 1)
+      } else {
+        votes.push(index)
+        localStorage.setItem('fm_helpful_votes', JSON.stringify(votes))
+        setHelpfulCount(c => c + 1)
+      }
+    } catch { /* ignore */ }
+    setVoted(v => !v)
+  }
 
   const handleSendReply = () => {
     if (!replyText.trim()) return
@@ -314,8 +337,11 @@ function TestimonialCard({ testimonial }) {
       </div>
       <p className="text-muted text-sm leading-relaxed mb-3">{testimonial.text}</p>
       <div className="flex items-center gap-4 text-xs text-muted">
-        <button className="flex items-center gap-1.5 hover:text-primary transition-colors">
-          <ThumbsUpIcon /> Esta reseña me fue útil ({testimonial.helpful})
+        <button
+          onClick={toggleHelpful}
+          className={`flex items-center gap-1.5 transition-colors ${voted ? 'text-accent font-semibold' : 'hover:text-primary'}`}
+        >
+          <ThumbsUpIcon /> Esta reseña me fue útil ({helpfulCount})
         </button>
         <button
           onClick={() => setShowReply(!showReply)}
