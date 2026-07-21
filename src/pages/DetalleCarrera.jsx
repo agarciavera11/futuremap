@@ -143,7 +143,8 @@ export default function DetalleCarrera() {
 
           {/* Universidades */}
           <section>
-            <h2 className="text-2xl font-black text-primary mb-8">Universidades</h2>
+            <h2 className="text-2xl font-black text-primary mb-2">Universidades</h2>
+            <p className="text-muted text-sm mb-8">Cada universidad tiene su propio foro con opiniones de estudiantes y egresados verificados.</p>
             {universities.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {universities.map(uni => (
@@ -154,22 +155,6 @@ export default function DetalleCarrera() {
               <p className="text-muted">Aún no tenemos universidades registradas para esta carrera.</p>
             )}
           </section>
-
-          {/* Foro / Comunidad CTA */}
-          {universities.length > 0 && (
-            <div className="mt-12 bg-surface rounded-2xl border border-gray-100 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <h3 className="text-primary font-bold text-lg mb-1">¿Quieres conocer experiencias reales?</h3>
-                <p className="text-muted text-sm">Lee opiniones de estudiantes y egresados en el foro de la comunidad.</p>
-              </div>
-              <Link
-                to={`/carreras/${career.id}/${universities[0].id}?tab=foro`}
-                className="bg-primary text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all duration-150 whitespace-nowrap"
-              >
-                Ver Foro de la Comunidad
-              </Link>
-            </div>
-          )}
         </div>
       </main>
 
