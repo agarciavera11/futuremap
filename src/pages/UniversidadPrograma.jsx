@@ -196,6 +196,16 @@ function ForoTab({ rating, testimonials }) {
   const [formRating, setFormRating] = useState(0)
   const [formText, setFormText] = useState('')
   const [formSent, setFormSent] = useState(false)
+  const [sortBy, setSortBy] = useState('recientes')
+  const [sortOpen, setSortOpen] = useState(false)
+
+  const sortedTestimonials = [...testimonials].sort((a, b) => {
+    if (sortBy === 'utiles') return b.helpful - a.helpful
+    if (sortBy === 'rating') return b.rating - a.rating
+    return 0
+  })
+
+  const sortLabels = { recientes: 'Más recientes', utiles: 'Más útiles', rating: 'Mejor valorados' }
 
   const handleSubmitTestimonial = () => {
     if (!formRating || !formText.trim()) return
@@ -341,13 +351,31 @@ function ForoTab({ rating, testimonials }) {
       <div className="lg:col-span-2">
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-bold text-primary">{testimonials.length} Testimonios</h3>
-          <span className="text-xs text-muted flex items-center gap-1">
-            Ordenar por: <span className="font-semibold text-primary">Más recientes</span>
-            <ChevronDownIcon />
-          </span>
+          <div className="relative">
+            <button
+              onClick={() => setSortOpen(!sortOpen)}
+              className="text-xs text-muted flex items-center gap-1 hover:text-primary transition-colors"
+            >
+              Ordenar por: <span className="font-semibold text-primary">{sortLabels[sortBy]}</span>
+              <ChevronDownIcon />
+            </button>
+            {sortOpen && (
+              <div className="absolute right-0 top-full mt-1 bg-white border border-gray-100 rounded-xl shadow-lg z-10 py-1 min-w-[160px]">
+                {Object.entries(sortLabels).map(([key, label]) => (
+                  <button
+                    key={key}
+                    onClick={() => { setSortBy(key); setSortOpen(false) }}
+                    className={`w-full text-left px-3 py-2 text-xs hover:bg-surface transition-colors ${sortBy === key ? 'text-primary font-semibold' : 'text-muted'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div className="space-y-4">
-          {testimonials.map((t, i) => (
+          {sortedTestimonials.map((t, i) => (
             <TestimonialCard key={i} testimonial={t} index={i} />
           ))}
         </div>
