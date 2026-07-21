@@ -95,7 +95,7 @@ export default function UniversidadPrograma() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             <StatCard icon={<ClockStatIcon />} label="Duración" value={`${years} Años`} tip="Tiempo total estimado para completar la carrera" />
-            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax}`} small tip="Rango salarial mensual estimado para egresados recientes" />
+            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax} / mes`} small tip="Rango salarial mensual estimado para egresados recientes" />
             <StatCard icon={<TargetStatIcon />} label="Empleabilidad" value={`${employability}%`} tip="% de egresados que consiguen empleo en menos de 1 año" />
             <StatCard icon={<WarningStatIcon />} label="Dificultad" value={difficulty} valueClass={difficultyClass} tip="Nivel de exigencia académica según opiniones de estudiantes" />
           </div>
