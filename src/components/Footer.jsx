@@ -6,14 +6,14 @@ const platform = [
   { label: 'Planes Premium', to: '/premium' },
 ]
 const company  = [
-  { label: 'Sobre Nosotros', href: '/premium' },
+  { label: 'Sobre Nosotros', href: '#' },
   { label: 'Contacto', href: 'mailto:hola@futuremap.ec' },
-  { label: 'Partners', href: '/premium' },
+  { label: 'Partners', href: '#' },
 ]
 const support  = [
-  { label: 'Centro de Ayuda', href: '/test' },
-  { label: 'Política de Privacidad', href: '/test' },
-  { label: 'Términos de Servicio', href: '/test' },
+  { label: 'Centro de Ayuda', href: '#' },
+  { label: 'Política de Privacidad', href: '#' },
+  { label: 'Términos de Servicio', href: '#' },
 ]
 
 export default function Footer() {

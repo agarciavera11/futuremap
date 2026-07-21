@@ -377,7 +377,7 @@ export const CAREERS = [
     weights: { social: 1.0, verbal: 0.8, creativo: 0.3, logico: 0.2, tecnico: 0.1 },
     description: [
       'La educación forma profesionales que diseñan, implementan y evalúan procesos de enseñanza-aprendizaje. Un docente no solo transmite conocimiento: inspira, motiva y acompaña el desarrollo de sus estudiantes.',
-      'Es una carrera con profund impacto social, donde cada clase es una oportunidad de transformar la vida de alguien.',
+      'Es una carrera con profundo impacto social, donde cada clase es una oportunidad de transformar la vida de alguien.',
     ],
     skills: ['Didáctica', 'Psicología Educativa', 'Diseño Curricular', 'Evaluación del Aprendizaje', 'Inclusión Educativa', 'Tecnología Educativa', 'Gestión Escolar'],
     dailyLife: [
@@ -392,7 +392,7 @@ export const CAREERS = [
     ],
     cons: [
       { title: 'Salarios Bajos en el Sector Público', text: 'La remuneración inicial no siempre refleja la importancia del trabajo.' },
-      { title: 'Sobrecarga Administrativa', text: 'Papeleko, informes y trámites consumen tiempo que podría ser de clase.' },
+      { title: 'Sobrecarga Administrativa', text: 'Papeleo, informes y trámites consumen tiempo que podría ser de clase.' },
       { title: 'Desafíos de Conducta', text: 'Manejar grupos grandes con diferentes necesidades es agotador.' },
     ],
   },

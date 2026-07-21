@@ -49,12 +49,15 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-2">
               {user ? (
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2 bg-surface rounded-xl px-3 py-1.5">
+                  <Link
+                    to="/dashboard"
+                    className="flex items-center gap-2 bg-surface rounded-xl px-3 py-1.5 hover:bg-surface-2 transition-colors duration-150"
+                  >
                     <div className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                       {user.avatar}
                     </div>
                     <span className="text-sm font-medium text-primary">{user.name.split(' ')[0]}</span>
-                  </div>
+                  </Link>
                   <button
                     onClick={logout}
                     className="text-sm font-medium text-muted hover:text-primary px-3 py-2 rounded-xl hover:bg-surface transition-colors duration-150"
@@ -113,12 +116,16 @@ export default function Navbar() {
               <div className="pt-3 flex flex-col gap-2">
                 {user ? (
                   <>
-                    <div className="flex items-center gap-2 px-3 py-2.5 bg-surface rounded-xl">
+                    <Link
+                      to="/dashboard"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-2 px-3 py-2.5 bg-surface rounded-xl hover:bg-surface-2 transition-colors"
+                    >
                       <div className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                         {user.avatar}
                       </div>
                       <span className="text-sm font-medium text-primary">{user.name}</span>
-                    </div>
+                    </Link>
                     <button
                       onClick={() => { logout(); setOpen(false) }}
                       className="text-primary text-sm font-semibold py-2.5 rounded-xl border border-gray-200 hover:bg-surface transition-colors"

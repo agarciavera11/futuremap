@@ -206,11 +206,13 @@ function ForoTab({ rating, testimonials }) {
   const [sortBy, setSortBy] = useState('recientes')
   const [sortOpen, setSortOpen] = useState(false)
 
-  const sortedTestimonials = [...testimonials].sort((a, b) => {
-    if (sortBy === 'utiles') return b.helpful - a.helpful
-    if (sortBy === 'rating') return b.rating - a.rating
-    return 0
-  })
+  const sortedTestimonials = testimonials
+    .map((t, i) => ({ ...t, _id: i }))
+    .sort((a, b) => {
+      if (sortBy === 'utiles') return b.helpful - a.helpful
+      if (sortBy === 'rating') return b.rating - a.rating
+      return 0
+    })
 
   const sortLabels = { recientes: 'Más recientes', utiles: 'Más útiles', rating: 'Mejor valorados' }
 
@@ -386,8 +388,8 @@ function ForoTab({ rating, testimonials }) {
           </div>
         </div>
         <div className="space-y-4">
-          {sortedTestimonials.map((t, i) => (
-            <TestimonialCard key={i} testimonial={t} index={i} />
+          {sortedTestimonials.map(t => (
+            <TestimonialCard key={t._id} testimonial={t} index={t._id} />
           ))}
         </div>
       </div>
@@ -502,17 +504,6 @@ function Stars({ value, size = 14 }) {
         </svg>
       ))}
     </>
-  )
-}
-
-function BuildingIcon() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A8DA0" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 21h18" />
-      <path d="M5 21V7l7-4 7 4v14" />
-      <path d="M9 21v-6h6v6" />
-      <path d="M9 11h.01M12 11h.01M15 11h.01M9 15h.01M15 15h.01" />
-    </svg>
   )
 }
 

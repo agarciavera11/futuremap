@@ -2,6 +2,37 @@
 
 export const ANSWERS_STORAGE_KEY = 'fm_test_answers'
 
+function userResultsKey(userId) {
+  return `fm_results_${userId}`
+}
+
+export function saveUserResults(userId, answers) {
+  try {
+    localStorage.setItem(userResultsKey(userId), JSON.stringify({
+      answers,
+      completedAt: new Date().toISOString(),
+    }))
+  } catch { /* ignore */ }
+}
+
+export function loadUserResults(userId) {
+  try {
+    const raw = localStorage.getItem(userResultsKey(userId))
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed.answers) && parsed.answers.length === questions.length && parsed.answers.every(v => typeof v === 'number')) {
+      return parsed
+    }
+  } catch { /* ignore */ }
+  return null
+}
+
+export function clearUserResults(userId) {
+  try {
+    localStorage.removeItem(userResultsKey(userId))
+  } catch { /* ignore */ }
+}
+
 export const questions = [
   'Pasar horas buscando tutoriales, probando trucos o instalando programas para personalizar tu computadora, consola o teléfono y que funcionen exactamente como tú quieres.',
   'Encargarte de la estética de tus proyectos de clase: elegir las tipografías, los colores de las diapositivas, editar un video genial o hacer los dibujos y esquemas para las exposiciones.',

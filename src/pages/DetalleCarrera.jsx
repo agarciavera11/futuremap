@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import { getCareerById } from '../data/careers'
 import { getUniversitiesForCareer } from '../data/universities'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
-import { getCareerGradient, getCareerIcon } from '../utils/placeholders'
+import { getCareerGradient, getCareerIcon, getUniversityColor, getInitials } from '../utils/placeholders'
 
 export default function DetalleCarrera() {
   const { id } = useParams()

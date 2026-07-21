@@ -14,11 +14,6 @@ export function BookmarksProvider({ children }) {
     } catch { /* ignore */ }
   }, [])
 
-  const persist = (next) => {
-    setIds(next)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-  }
-
   const toggleBookmark = (careerId) => {
     setIds(prev => {
       const next = prev.includes(careerId)

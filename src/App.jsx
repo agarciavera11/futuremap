@@ -8,6 +8,7 @@ import DetalleCarrera     from './pages/DetalleCarrera'
 import UniversidadPrograma from './pages/UniversidadPrograma'
 import Premium            from './pages/Premium'
 import Comparador         from './pages/Comparador'
+import Dashboard          from './pages/Dashboard'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
       <Route path="/carreras/:careerId/:universityId" element={<UniversidadPrograma />} />
       <Route path="/premium"                        element={<Premium />} />
       <Route path="/comparador"                     element={<Comparador />} />
+      <Route path="/dashboard"                      element={<Dashboard />} />
     </Routes>
   )
 }
