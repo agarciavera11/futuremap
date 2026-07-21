@@ -139,6 +139,42 @@ export default function Resultados() {
             </div>
           </section>
           </PremiumGate>
+
+          {/* Descargar Reporte */}
+          <div className="mt-10 text-center">
+            <PremiumGate featureName="Reporte PDF detallado">
+              <button
+                onClick={() => {
+                  const blob = new Blob([
+                    `REPORTE VOCACIONAL - FUTUREMAP\n${'='.repeat(40)}\n\n` +
+                    `Fecha: ${new Date().toLocaleDateString('es-EC')}\n\n` +
+                    `PERFIL VOCACIONAL\n${'-'.repeat(20)}\n` +
+                    dimensionScores.map(d => `${d.label}: ${d.pct}%`).join('\n') + '\n\n' +
+                    `DIMENSIONES DESTACADAS\n${'-'.repeat(20)}\n` +
+                    `1. ${dim1.label} (${dim1.pct}%)\n   ${dim1.description}\n\n` +
+                    `2. ${dim2.label} (${dim2.pct}%)\n   ${dim2.description}\n\n` +
+                    `CARRERAS RECOMENDADAS\n${'-'.repeat(20)}\n` +
+                    topCareers.map((c, i) => `${i + 1}. ${c.name} — Match: ${c.match}%\n   ${c.tagline}`).join('\n\n') + '\n\n' +
+                    `TRATOS DESTACADOS\n${'-'.repeat(20)}\n` +
+                    `${traitSocial.title}: ${traitSocial.text}\n\n` +
+                    `${traitLead.title}: ${traitLead.text}\n`
+                  ], { type: 'text/plain;charset=utf-8' })
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = 'reporte-vocacional-futuremap.txt'
+                  a.click()
+                  URL.revokeObjectURL(url)
+                }}
+                className="inline-flex items-center gap-2 bg-primary text-white text-sm font-bold px-6 py-3 rounded-xl hover:bg-primary/90 transition-colors"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Descargar reporte
+              </button>
+            </PremiumGate>
+          </div>
         </div>
       </main>
 
