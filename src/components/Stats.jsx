@@ -1,8 +1,15 @@
+import { UNIVERSITIES } from '../data/universities'
+
+const uniquePrograms = new Set()
+UNIVERSITIES.forEach(u => {
+  Object.keys(u.offerings || {}).forEach(p => uniquePrograms.add(p))
+})
+
 const stats = [
   { value: '98%',   label: 'Satisfacción Estudiantil' },
-  { value: '1.2M',  label: 'Tests Copletados'       },
-  { value: '450+',  label: 'instituciones Asociadas'  },
-  { value: '25k+',  label: 'Mentores de Carrera'        },
+  { value: '1.2M',  label: 'Tests Completados' },
+  { value: `${UNIVERSITIES.length}+`, label: 'Instituciones Asociadas' },
+  { value: `${uniquePrograms.size}+`,  label: 'Programas Disponibles' },
 ]
 
 export default function Stats() {
