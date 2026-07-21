@@ -10,13 +10,32 @@ const options = [
   { line1: 'Me apasiona',      line2: 'Destaco mucho' },
 ]
 
+function loadProgress() {
+  try {
+    const raw = sessionStorage.getItem(ANSWERS_STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed) && parsed.length === questions.length && parsed.every(v => v === null || typeof v === 'number')) {
+      return parsed
+    }
+  } catch { /* ignore */ }
+  return null
+}
+
+function saveProgress(answers) {
+  sessionStorage.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(answers))
+}
+
 export default function TestVocacional() {
   const navigate = useNavigate()
   const total = questions.length
 
-  const [index, setIndex]     = useState(0)
-  const [answers, setAnswers] = useState(Array(total).fill(null))
-  const [finished, setFinished] = useState(false)
+  const saved = loadProgress()
+  const firstUnanswered = saved ? saved.findIndex(v => v === null) : -1
+
+  const [index, setIndex]     = useState(firstUnanswered >= 0 ? firstUnanswered : 0)
+  const [answers, setAnswers] = useState(saved || Array(total).fill(null))
+  const [finished, setFinished] = useState(firstUnanswered === -1 && saved !== null)
 
   const progress = ((index + (finished ? 1 : 0)) / total) * 100
 
@@ -29,10 +48,7 @@ export default function TestVocacional() {
     const next = [...answers]
     next[index] = value
     setAnswers(next)
-
-    if (index === total - 1) {
-      sessionStorage.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(next))
-    }
+    saveProgress(next)
 
     setTimeout(() => {
       if (index === total - 1) setFinished(true)
