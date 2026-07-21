@@ -9,7 +9,7 @@ const AVATAR_COLORS = ['#0D2B45', '#C4892A', '#2F6F5E', '#7A4FA0']
 export default function UniversidadPrograma() {
   const { careerId, universityId } = useParams()
   const [searchParams] = useSearchParams()
-  const initialTab = searchParams.get('tab') === 'foro' ? 'foro' : 'malla'
+  const initialTab = searchParams.get('tab') === 'malla' ? 'malla' : 'foro'
   const [tab, setTab] = useState(initialTab)
 
   const program = getUniversityCareerProgram(universityId, careerId)
@@ -103,14 +103,6 @@ export default function UniversidadPrograma() {
           {/* Tabs */}
           <div className="flex gap-8 border-b border-gray-200 mb-8">
             <button
-              onClick={() => setTab('malla')}
-              className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
-                tab === 'malla' ? 'text-primary border-primary' : 'text-muted border-transparent hover:text-primary'
-              }`}
-            >
-              Plan de Estudios y Malla
-            </button>
-            <button
               onClick={() => setTab('foro')}
               className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
                 tab === 'foro' ? 'text-primary border-primary' : 'text-muted border-transparent hover:text-primary'
@@ -118,9 +110,17 @@ export default function UniversidadPrograma() {
             >
               Foro y Experiencias Reales
             </button>
+            <button
+              onClick={() => setTab('malla')}
+              className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
+                tab === 'malla' ? 'text-primary border-primary' : 'text-muted border-transparent hover:text-primary'
+              }`}
+            >
+              Plan de Estudios y Malla
+            </button>
           </div>
 
-          {tab === 'malla' ? <MallaTab curriculum={curriculum} /> : <ForoTab rating={rating} testimonials={testimonials} />}
+          {tab === 'foro' ? <ForoTab rating={rating} testimonials={testimonials} /> : <MallaTab curriculum={curriculum} />}
         </div>
       </main>
 
