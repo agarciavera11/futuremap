@@ -285,6 +285,17 @@ function ForoTab({ rating, testimonials }) {
 
 function TestimonialCard({ testimonial }) {
   const initial = testimonial.role.trim().charAt(0).toUpperCase()
+  const [showReply, setShowReply] = useState(false)
+  const [replyText, setReplyText] = useState('')
+  const [sent, setSent] = useState(false)
+
+  const handleSendReply = () => {
+    if (!replyText.trim()) return
+    setSent(true)
+    setReplyText('')
+    setTimeout(() => { setSent(false); setShowReply(false) }, 2000)
+  }
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-5">
       <div className="flex items-start justify-between mb-3 gap-3">
@@ -306,8 +317,39 @@ function TestimonialCard({ testimonial }) {
         <button className="flex items-center gap-1.5 hover:text-primary transition-colors">
           <ThumbsUpIcon /> Esta reseña me fue útil ({testimonial.helpful})
         </button>
+        <button
+          onClick={() => setShowReply(!showReply)}
+          className="flex items-center gap-1.5 hover:text-primary transition-colors"
+        >
+          <ReplyIcon /> Responder
+        </button>
         <span>{testimonial.timeAgo}</span>
       </div>
+
+      {showReply && (
+        <div className="mt-4 pt-4 border-t border-gray-100">
+          {sent ? (
+            <p className="text-green-600 text-sm font-medium">Respuesta enviada (aparecerá tras moderación).</p>
+          ) : (
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={replyText}
+                onChange={e => setReplyText(e.target.value)}
+                placeholder="Escribe tu respuesta..."
+                className="flex-1 bg-surface border border-gray-200 rounded-xl px-3.5 py-2 text-sm text-primary placeholder:text-muted outline-none focus:border-primary transition-colors"
+                onKeyDown={e => e.key === 'Enter' && handleSendReply()}
+              />
+              <button
+                onClick={handleSendReply}
+                className="bg-primary text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-primary/90 active:scale-95 transition-all duration-150"
+              >
+                Enviar
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -450,6 +492,15 @@ function ThumbsUpIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M7 10v12" />
       <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+    </svg>
+  )
+}
+
+function ReplyIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 14 4 9 9 4" />
+      <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
     </svg>
   )
 }
