@@ -74,14 +74,16 @@ export default function Resultados() {
 
           {/* Dimensiones del Perfil */}
           <section className="mb-16">
-            <h2 className="text-2xl font-black text-primary mb-8">Dimensiones del Perfil</h2>
+            <h2 className="text-2xl font-black text-primary mb-2">Dimensiones del Perfil</h2>
+            <p className="text-muted text-sm mb-8">Cada dimensión mide una faceta clave de tu personalidad vocational según tus respuestas.</p>
             <div className="space-y-6">
               {dimensionScores.map(d => (
                 <div key={d.id}>
-                  <div className="flex justify-between mb-2 text-sm font-semibold">
+                  <div className="flex justify-between mb-1 text-sm font-semibold">
                     <span className="text-primary">{d.label}</span>
                     <span className="text-muted">{d.pct}%</span>
                   </div>
+                  <p className="text-muted text-xs mb-2 leading-relaxed">{d.description}</p>
                   <div className="h-2.5 bg-surface-2 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${d.barColor} transition-all duration-700 ease-out`}

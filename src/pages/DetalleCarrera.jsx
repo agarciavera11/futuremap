@@ -48,10 +48,10 @@ export default function DetalleCarrera() {
             <div className="flex items-center gap-2 mb-4">
               <span className={`text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full ${
                 career.demand === 'Alta Demanda' ? 'bg-accent text-white' : 'bg-white/20 text-white backdrop-blur-sm'
-              }`}>
+              }`} title="Nivel de demanda de profesionales en el mercado laboral ecuatoriano">
                 {career.demand}
               </span>
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-full" title="Crecimiento promedio anual de empleo en esta área">
                 <TrendUpIcon />
                 {career.growth}
               </span>
@@ -76,6 +76,7 @@ export default function DetalleCarrera() {
               <p className="text-xs font-bold uppercase tracking-widest text-muted mb-3">
                 Habilidades y Competencias
               </p>
+              <p className="text-muted text-xs mb-3">Estas son las aptitudes clave que desarrollarás durante la carrera y que el mercado laboral valora más.</p>
               <div className="flex flex-wrap gap-2">
                 {career.skills.map(skill => (
                   <span key={skill} className="bg-surface text-primary text-sm font-medium px-3.5 py-1.5 rounded-full">

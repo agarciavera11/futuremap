@@ -92,10 +92,10 @@ export default function UniversidadPrograma() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-            <StatCard icon={<ClockStatIcon />} label="Duración" value={`${years} Años`} />
-            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax}`} small />
-            <StatCard icon={<TargetStatIcon />} label="Empleabilidad" value={`${employability}%`} />
-            <StatCard icon={<WarningStatIcon />} label="Dificultad" value={difficulty} valueClass={difficultyClass} />
+            <StatCard icon={<ClockStatIcon />} label="Duración" value={`${years} Años`} tip="Tiempo total estimado para completar la carrera" />
+            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax}`} small tip="Rango salarial mensual estimado para egresados recientes" />
+            <StatCard icon={<TargetStatIcon />} label="Empleabilidad" value={`${employability}%`} tip="% de egresados que consiguen empleo en menos de 1 año" />
+            <StatCard icon={<WarningStatIcon />} label="Dificultad" value={difficulty} valueClass={difficultyClass} tip="Nivel de exigencia académica según opiniones de estudiantes" />
           </div>
 
           {/* Tabs */}
@@ -127,9 +127,9 @@ export default function UniversidadPrograma() {
   )
 }
 
-function StatCard({ icon, label, value, valueClass = 'text-primary', small = false }) {
+function StatCard({ icon, label, value, valueClass = 'text-primary', small = false, tip }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-4 text-center">
+    <div className="bg-white rounded-2xl border border-gray-100 p-4 text-center" title={tip}>
       <div className="flex justify-center mb-1.5 text-muted">{icon}</div>
       <p className="text-[11px] text-muted mb-1">{label}</p>
       <p className={`font-black ${small ? 'text-base' : 'text-lg'} ${valueClass}`}>{value}</p>
@@ -141,7 +141,10 @@ function MallaTab({ curriculum }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="text-xl font-black text-primary">Malla Curricular por Niveles</h2>
+        <div>
+          <h2 className="text-xl font-black text-primary">Malla Curricular por Niveles</h2>
+          <p className="text-muted text-xs mt-1">Plan de estudios organizado por semestres. Los créditos indican la carga académica de cada materia.</p>
+        </div>
         <div className="flex items-center gap-4 text-xs text-muted">
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-red-500 inline-block" />Alta dificultad</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500 inline-block" />Requisito superado</span>
