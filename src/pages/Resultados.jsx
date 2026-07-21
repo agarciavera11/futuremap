@@ -67,11 +67,20 @@ export default function Resultados() {
               Resumen de Resultados
             </h1>
             <div className="w-14 h-1 bg-accent rounded-full mx-auto mb-5" />
-            <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed mb-6">
               Tu perfil destaca por una combinación excepcional de {dim1.label.toLowerCase()} y{' '}
               {dim2.label.toLowerCase()}. Este reporte detalla tus fortalezas y las trayectorias
               profesionales con mayor afinidad.
             </p>
+            <button
+              onClick={() => {
+                sessionStorage.removeItem(ANSWERS_STORAGE_KEY)
+                window.location.href = '/test'
+              }}
+              className="text-sm text-muted hover:text-primary transition-colors underline underline-offset-2"
+            >
+              Repetir el test
+            </button>
           </div>
 
           {/* Dimensiones del Perfil */}
