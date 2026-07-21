@@ -1,12 +1,20 @@
 import { Link } from 'react-router-dom'
 
 const platform = [
-  { label: 'Vocational Test', to: '/test' },
-  { label: 'University Search', to: '/carreras' },
-  { label: 'Career Insights' },
+  { label: 'Test Vocacional', to: '/test' },
+  { label: 'Buscar Universidades', to: '/carreras' },
+  { label: 'Planes Premium', to: '/premium' },
 ]
-const company  = ['About Us', 'Contact', 'Partners', 'Careers']
-const support  = ['Help Center', 'Privacy Policy', 'Terms of Service', 'Cookie Policy']
+const company  = [
+  { label: 'Sobre Nosotros', href: '/premium' },
+  { label: 'Contacto', href: 'mailto:hola@futuremap.ec' },
+  { label: 'Partners', href: '/premium' },
+]
+const support  = [
+  { label: 'Centro de Ayuda', href: '/test' },
+  { label: 'Política de Privacidad', href: '/test' },
+  { label: 'Términos de Servicio', href: '/test' },
+]
 
 export default function Footer() {
   return (
@@ -22,26 +30,20 @@ export default function Footer() {
               Future Map
             </span>
             <p className="text-muted text-sm leading-relaxed">
-              Empowering the next generation of professionals through scientific guidance
-              and data-driven insights.
+              Empoderando a la próxima generación de profesionales con orientación vocacional
+              basada en evidencia y datos.
             </p>
           </div>
 
           {/* Platform */}
           <div>
-            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Platform</h4>
+            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Plataforma</h4>
             <ul className="space-y-3">
               {platform.map(item => (
                 <li key={item.label}>
-                  {item.to ? (
-                    <Link to={item.to} className="text-muted text-sm hover:text-primary transition-colors duration-150">
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <a href="#" className="text-muted text-sm hover:text-primary transition-colors duration-150">
-                      {item.label}
-                    </a>
-                  )}
+                  <Link to={item.to} className="text-muted text-sm hover:text-primary transition-colors duration-150">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -49,12 +51,12 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Company</h4>
+            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Empresa</h4>
             <ul className="space-y-3">
               {company.map(item => (
-                <li key={item}>
-                  <a href="#" className="text-muted text-sm hover:text-primary transition-colors duration-150">
-                    {item}
+                <li key={item.label}>
+                  <a href={item.href} className="text-muted text-sm hover:text-primary transition-colors duration-150">
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -63,12 +65,12 @@ export default function Footer() {
 
           {/* Support */}
           <div>
-            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Support</h4>
+            <h4 className="text-primary font-bold text-xs uppercase tracking-widest mb-5">Soporte</h4>
             <ul className="space-y-3">
               {support.map(item => (
-                <li key={item}>
-                  <a href="#" className="text-muted text-sm hover:text-primary transition-colors duration-150">
-                    {item}
+                <li key={item.label}>
+                  <a href={item.href} className="text-muted text-sm hover:text-primary transition-colors duration-150">
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -81,7 +83,7 @@ export default function Footer() {
       <div className="border-t border-gray-100">
         <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-muted text-sm">
-            © 2024 Future Map Vocational Guidance. All rights reserved.
+            © 2024 FutureMap Orientación Vocacional. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-4">
             {/* Globe */}
