@@ -34,8 +34,11 @@ const features = [
     bg: '#0D2B45',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-        <polyline points="16 7 22 7 22 13"/>
+        <rect x="2" y="13" width="4" height="8" rx="1" fill="white" fillOpacity="0.25" stroke="white" strokeWidth="1.6"/>
+        <rect x="8" y="9" width="4" height="12" rx="1" fill="white" fillOpacity="0.25" stroke="white" strokeWidth="1.6"/>
+        <rect x="14" y="5" width="4" height="16" rx="1" fill="white" fillOpacity="0.25" stroke="white" strokeWidth="1.6"/>
+        <polyline points="4 11 10 7 16 3 22 1" stroke="white" strokeWidth="2"/>
+        <polyline points="18 1 22 1 22 5" stroke="white" strokeWidth="2"/>
       </svg>
     ),
     title: 'Tendencias',

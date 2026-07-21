@@ -428,7 +428,7 @@ function MoneyIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8DA0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="6" width="20" height="12" rx="2" />
-      <circle cx="12" cy="12" r="3" />
+      <text x="12" y="15.5" textAnchor="middle" fill="#7A8DA0" stroke="none" fontSize="9" fontWeight="bold" fontFamily="Inter, sans-serif">$</text>
     </svg>
   )
 }
