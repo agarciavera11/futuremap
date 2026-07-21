@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PremiumGate from '../components/PremiumGate'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
+import { getUniversityColor, getInitials } from '../utils/placeholders'
 
 const AVATAR_COLORS = ['#0D2B45', '#C4892A', '#2F6F5E', '#7A4FA0']
 
@@ -50,7 +51,12 @@ export default function UniversidadPrograma() {
                 {university.logo ? (
                   <img src={university.logo} alt={university.name} className="w-full h-full object-contain p-2" />
                 ) : (
-                  <BuildingIcon />
+                  <div
+                    className="w-full h-full flex items-center justify-center"
+                    style={{ background: getUniversityColor(university.id) }}
+                  >
+                    <span className="text-white text-lg font-black">{getInitials(university.name)}</span>
+                  </div>
                 )}
               </div>
               <div>

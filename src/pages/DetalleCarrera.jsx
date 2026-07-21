@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import { getCareerById } from '../data/careers'
 import { getUniversitiesForCareer } from '../data/universities'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
+import { getCareerGradient, getCareerIcon } from '../utils/placeholders'
 
 export default function DetalleCarrera() {
   const { id } = useParams()
@@ -31,16 +32,12 @@ export default function DetalleCarrera() {
         </div>
 
         {/* Cover */}
-        <div className="relative h-72 sm:h-80 overflow-hidden bg-gradient-to-br from-primary to-primary/70">
+        <div className="relative h-72 sm:h-80 overflow-hidden" style={{ background: getCareerGradient(career.id) }}>
           {career.image ? (
             <img src={career.image} alt={career.name} className="absolute inset-0 w-full h-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" strokeOpacity="0.15" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
+              <span className="text-7xl opacity-30">{getCareerIcon(career.id)}</span>
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
@@ -182,12 +179,11 @@ function UniversityCard({ university, careerId, rating }) {
         {university.cardImage ? (
           <img src={university.cardImage} alt={university.name} className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-surface-2">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A8DA0" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <path d="m21 15-5-5L5 21" />
-            </svg>
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{ background: `linear-gradient(135deg, ${getUniversityColor(university.id)}, ${getUniversityColor(university.id)}dd)` }}
+          >
+            <span className="text-white text-2xl font-black opacity-60">{getInitials(university.name)}</span>
           </div>
         )}
         <span className="absolute top-2.5 left-2.5 bg-white text-primary text-[11px] font-bold px-2 py-1 rounded-full shadow-sm">
