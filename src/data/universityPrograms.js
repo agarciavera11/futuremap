@@ -23,6 +23,13 @@ const CAREER_STATS = {
   medicina:    { years: 6, difficulty: 'Alta',  salaryBaseMin: 1000, employabilityBase: 96 },
   mecatronica: { years: 5, difficulty: 'Alta',  salaryBaseMin: 700,  employabilityBase: 90 },
   derecho:     { years: 5, difficulty: 'Media', salaryBaseMin: 600,  employabilityBase: 88 },
+  civil:       { years: 5, difficulty: 'Alta',  salaryBaseMin: 650,  employabilityBase: 91 },
+  economia:    { years: 4, difficulty: 'Media', salaryBaseMin: 600,  employabilityBase: 84 },
+  psicologia:  { years: 5, difficulty: 'Media', salaryBaseMin: 500,  employabilityBase: 87 },
+  arquitectura:{ years: 5, difficulty: 'Media', salaryBaseMin: 550,  employabilityBase: 82 },
+  enfermeria:  { years: 4, difficulty: 'Media', salaryBaseMin: 450,  employabilityBase: 94 },
+  comunicacion:{ years: 4, difficulty: 'Media', salaryBaseMin: 450,  employabilityBase: 80 },
+  educacion:   { years: 4, difficulty: 'Baja',  salaryBaseMin: 400,  employabilityBase: 88 },
 }
 
 const PROGRAM_NAMES = {
@@ -42,6 +49,31 @@ const PROGRAM_NAMES = {
   'uees:derecho':      'Derecho',
   'ug:derecho':        'Jurisprudencia',
   'ucsg:derecho':      'Derecho',
+  'espol:civil':       'Ingeniería Civil',
+  'ug:civil':          'Ingeniería Civil',
+  'ucsg:civil':        'Ingeniería Civil',
+  'epn:civil':         'Ingeniería Civil',
+  'uees:economia':     'Economía',
+  'ug:economia':       'Ciencias Económicas',
+  'ucsg:economia':     'Economía',
+  'usfq:economia':     'Economía y Finanzas',
+  'uees:psicologia':   'Psicología Clínica',
+  'ug:psicologia':     'Psicología',
+  'ucsg:psicologia':   'Psicología',
+  'uide:psicologia':   'Psicología',
+  'usfq:arquitectura': 'Arquitectura',
+  'epn:arquitectura':  'Arquitectura',
+  'ug:arquitectura':   'Arquitectura',
+  'uees:enfermeria':   'Enfermería',
+  'ug:enfermeria':     'Enfermería',
+  'ucsg:enfermeria':   'Enfermería',
+  'cuba:enfermeria':   'Enfermería',
+  'uees:comunicacion': 'Comunicación Social',
+  'ug:comunicacion':   'Comunicación Social',
+  'usfq:comunicacion': 'Comunicación y Medios',
+  'uees:educacion':    'Educación General Básica',
+  'ug:educacion':      'Educación',
+  'uta:educacion':     'Educación',
 }
 
 const CURRICULUM = {
@@ -491,6 +523,164 @@ const CURRICULUM = {
       { name: 'Rotación de Medicina Comunitaria' },
     ]},
   ],
+  civil: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Cálculo de una Variable', credits: 3 },
+      { name: 'Física: Mecánica', credits: 3, difficulty: 'alta' },
+      { name: 'Dibujo para Ingeniería', credits: 2 },
+      { name: 'Química General', credits: 3 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Mecánica de Materiales', credits: 3 },
+      { name: 'Topografía', credits: 2 },
+      { name: 'Resistencia de Materiales', credits: 3 },
+      { name: 'Hidráulica', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Suelos y Cimentaciones', credits: 3 },
+      { name: 'Estructuras I', credits: 3 },
+      { name: 'Tecnología del Concreto', credits: 2 },
+      { name: 'Geología Aplicada', credits: 2 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Estructuras II', credits: 3 },
+      { name: 'Diseño Sísmico', credits: 3 },
+      { name: 'Vías de Comunicación', credits: 2 },
+      { name: 'Presupuesto de Obras', credits: 2 },
+    ]},
+    { name: 'Nivel 500', courses: [
+      { name: 'Administración de Construcción', credits: 3 },
+      { name: 'Prácticas Preprofesionales', credits: 5 },
+    ]},
+  ],
+  economia: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Introducción a la Economía', credits: 3 },
+      { name: 'Matemáticas I', credits: 3 },
+      { name: 'Contabilidad General', credits: 3 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Microeconomía', credits: 3 },
+      { name: 'Macroeconomía', credits: 3 },
+      { name: 'Estadística', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Economía Ecuatoriana', credits: 3 },
+      { name: 'Econometría', credits: 3 },
+      { name: 'Finanzas Públicas', credits: 3 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Desarrollo Económico', credits: 3 },
+      { name: 'Investigación Aplicada', credits: 3 },
+      { name: 'Prácticas Preprofesionales', credits: 5 },
+    ]},
+  ],
+  psicologia: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Introducción a la Psicología', credits: 3 },
+      { name: 'Biología General', credits: 3 },
+      { name: 'Filosofía', credits: 2 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Psicología del Desarrollo', credits: 3 },
+      { name: 'Psicología Social', credits: 3 },
+      { name: 'Estadística', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Psicología Clínica', credits: 3 },
+      { name: 'Neuropsicología', credits: 3 },
+      { name: 'Psicopatología', credits: 3 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Terapias Cognitivo-Conductuales', credits: 3 },
+      { name: 'Evaluación Psicológica', credits: 3 },
+      { name: 'Prácticas Preprofesionales', credits: 5 },
+    ]},
+  ],
+  arquitectura: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Dibujo I', credits: 3 },
+      { name: 'Historia del Arte', credits: 3 },
+      { name: 'Matemáticas', credits: 3 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Diseño Arquitectónico I', credits: 3 },
+      { name: 'Urbanismo', credits: 3 },
+      { name: 'Estructuras', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Diseño Arquitectónico II', credits: 3 },
+      { name: 'Sustentabilidad', credits: 3 },
+      { name: 'Construcción', credits: 3 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Diseño Arquitectónico III', credits: 3 },
+      { name: 'Prácticas Preprofesionales', credits: 5 },
+    ]},
+  ],
+  enfermeria: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Anatomía y Fisiología', credits: 3 },
+      { name: 'Fundamentos de Enfermería', credits: 3 },
+      { name: 'Ética', credits: 2 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Farmacología', credits: 3 },
+      { name: 'Microbiología', credits: 3 },
+      { name: 'Cuidados Generales', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Medicina Interna', credits: 3 },
+      { name: 'Cirugía', credits: 3 },
+      { name: 'Pediatría', credits: 3 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Cuidados Intensivos', credits: 3 },
+      { name: 'Prácticas Clínicas', credits: 5 },
+    ]},
+  ],
+  comunicacion: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Introducción a la Comunicación', credits: 3 },
+      { name: 'Redacción', credits: 3 },
+      { name: 'Fotografía', credits: 2 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Periodismo', credits: 3 },
+      { name: 'Producción Audiovisual', credits: 3 },
+      { name: 'Marketing Digital', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Relaciones Públicas', credits: 3 },
+      { name: 'Guion y Narrativa', credits: 3 },
+      { name: 'Publicidad', credits: 3 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Prácticas en Medios', credits: 5 },
+      { name: 'Proyecto de Grado', credits: 4 },
+    ]},
+  ],
+  educacion: [
+    { name: 'Nivel 100', courses: [
+      { name: 'Introducción a la Educación', credits: 3 },
+      { name: 'Psicología Educacional', credits: 3 },
+      { name: 'Filosofía de la Educación', credits: 2 },
+    ]},
+    { name: 'Nivel 200', courses: [
+      { name: 'Didáctica General', credits: 3 },
+      { name: 'Diseño Curricular', credits: 3 },
+      { name: 'Evaluación del Aprendizaje', credits: 3 },
+    ]},
+    { name: 'Nivel 300', courses: [
+      { name: 'Gestión Escolar', credits: 3 },
+      { name: 'Inclusión Educativa', credits: 3 },
+      { name: 'Prácticas Docentes', credits: 5 },
+    ]},
+    { name: 'Nivel 400', courses: [
+      { name: 'Prácticas Preprofesionales', credits: 5 },
+      { name: 'Proyecto de Grado', credits: 4 },
+    ]},
+  ],
   derecho: [
     { name: 'SEMESTRE I', courses: [
       { name: 'Habilidades Lingüísticas' },
@@ -581,6 +771,34 @@ const TESTIMONIALS = {
     { role: 'Estudiante de 7mo Semestre', rating: 4, text: 'Las materias de derecho penal y procesal exigen mucha lectura y memorización de códigos, pero los casos prácticos en clase ayudan bastante.', helpful: 9, timeAgo: 'Hace 1 mes' },
     { role: 'Graduada hace 3 años', rating: 5, text: 'Desarrollar la oratoria fue lo que más me costó al inicio, pero terminó siendo mi mayor fortaleza como litigante.', helpful: 19, timeAgo: 'Hace 5 meses' },
     { role: 'Estudiante de 3er Semestre', rating: 4, text: 'Es una carrera con mucha carga de lectura, pero los debates y simulacros de audiencia hacen las clases muy dinámicas.', helpful: 4, timeAgo: 'Hace 3 semanas' },
+  ],
+  civil: [
+    { role: 'Ingeniero Civil', rating: 5, text: 'Ver tus diseños convertirse en edificios y puentes reales es la mayor recompensa. La topografía y cálculo estructural son la base.', helpful: 14, timeAgo: 'Hace 3 meses' },
+    { role: 'Estudiante de 8vo Semestre', rating: 4, text: 'Las materias de estructuras y suelos son exigentes, pero los trabajos de campo realmente te preparan para la obra.', helpful: 8, timeAgo: 'Hace 1 mes' },
+  ],
+  economia: [
+    { role: 'Analista Bancario', rating: 5, text: 'La economía me abrió las puertas del sector financiero. Los modelos econométricos son habilidades muy valoradas.', helpful: 11, timeAgo: 'Hace 2 meses' },
+    { role: 'Estudiante de 6to Semestre', rating: 4, text: 'Las matemáticas al inicio son fuertes, pero una vez que entiendes los modelos todo cobra sentido.', helpful: 6, timeAgo: 'Hace 3 semanas' },
+  ],
+  psicologia: [
+    { role: 'Psicóloga Clínica', rating: 5, text: 'Acompañar a personas en sus momentos más difíciles es una responsabilidad enorme pero muy gratificante.', helpful: 18, timeAgo: 'Hace 2 meses' },
+    { role: 'Estudiante de 5to Semestre', rating: 4, text: 'Psicopatología y neuropsicología son complejas, pero los casos prácticos hacen que todo se entienda.', helpful: 7, timeAgo: 'Hace 1 mes' },
+  ],
+  arquitectura: [
+    { role: 'Arquitecto recién graduado', rating: 5, text: 'El taller de diseño es el corazón de la carrera. Cada proyecto es un reto creativo diferente.', helpful: 12, timeAgo: 'Hace 3 meses' },
+    { role: 'Estudiante de 7mo Semestre', rating: 4, text: 'La combinación de arte y técnica es lo que me atrajo. El modelado 3D es una materia que disfruto mucho.', helpful: 5, timeAgo: 'Hace 2 semanas' },
+  ],
+  enfermeria: [
+    { role: 'Enfermera en Hospital General', rating: 5, text: 'El contacto humano es constante. Los turnos son exigentes, pero ver a tus pacientes recuperarse lo vale todo.', helpful: 15, timeAgo: 'Hace 1 mes' },
+    { role: 'Estudiante de 4to Semestre', rating: 4, text: 'Las prácticas en hospital empezaron desde el segundo año, lo cual es muy valioso para la formación.', helpful: 9, timeAgo: 'Hace 2 semanas' },
+  ],
+  comunicacion: [
+    { role: 'Productora de Contenido', rating: 5, text: 'La comunicación social me dio las herramientas para trabajar en medios digitales y producción audiovisual.', helpful: 10, timeAgo: 'Hace 2 meses' },
+    { role: 'Estudiante de 6to Semestre', rating: 4, text: 'Producción audiovisual y marketing digital son materias que realmente te preparan para el mercado actual.', helpful: 4, timeAgo: 'Hace 1 mes' },
+  ],
+  educacion: [
+    { role: 'Docente de Educación General', rating: 5, text: 'Formar a las nuevas generaciones es una vocación. Las vacaciones alineadas con los estudiantes son un plus.', helpful: 13, timeAgo: 'Hace 2 meses' },
+    { role: 'Estudiante de 5to Semestre', rating: 4, text: 'Las prácticas docentes empezaron temprano y eso me ayudó a confirmar que esta era mi vocación.', helpful: 6, timeAgo: 'Hace 3 semanas' },
   ],
 }
 
