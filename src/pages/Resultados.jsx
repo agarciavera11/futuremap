@@ -2,6 +2,7 @@ import { Navigate, Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import CareerImage from '../components/CareerImage'
+import PremiumGate from '../components/PremiumGate'
 import { useBookmarks } from '../context/BookmarksContext'
 import {
   questions,
@@ -108,11 +109,12 @@ export default function Resultados() {
           </section>
 
           {/* Análisis Personalizado */}
-          <section className="relative overflow-hidden bg-white rounded-3xl shadow-[0_10px_40px_-15px_rgba(13,43,69,0.15)] border border-gray-100 p-8 sm:p-10">
-            <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-surface-2/60 blur-2xl" aria-hidden="true" />
-            <h2 className="relative text-2xl font-black text-primary mb-8">
-              Análisis Personalizado del Reporte
-            </h2>
+          <PremiumGate featureName="Análisis detallado del reporte">
+            <section className="relative overflow-hidden bg-white rounded-3xl shadow-[0_10px_40px_-15px_rgba(13,43,69,0.15)] border border-gray-100 p-8 sm:p-10">
+              <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-surface-2/60 blur-2xl" aria-hidden="true" />
+              <h2 className="relative text-2xl font-black text-primary mb-8">
+                Análisis Personalizado del Reporte
+              </h2>
             <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6">
               <AnalysisCard
                 title={`${dim1.label} (${dim1.pct}%)`}
@@ -136,6 +138,7 @@ export default function Resultados() {
               />
             </div>
           </section>
+          </PremiumGate>
         </div>
       </main>
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useParams, Link, Navigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import PremiumGate from '../components/PremiumGate'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
 
 const AVATAR_COLORS = ['#0D2B45', '#C4892A', '#2F6F5E', '#7A4FA0']
@@ -295,8 +296,10 @@ function ForoTab({ rating, testimonials }) {
       </div>
 
       {showForm && (
-        <div className="lg:col-span-3 bg-white rounded-2xl border border-gray-100 p-6">
-          {formSent ? (
+        <div className="lg:col-span-3">
+          <PremiumGate featureName="Publicar testimonios verificados">
+            <div className="bg-white rounded-2xl border border-gray-100 p-6">
+              {formSent ? (
             <div className="text-center py-6">
               <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-3">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -345,6 +348,8 @@ function ForoTab({ rating, testimonials }) {
               </div>
             </>
           )}
+        </div>
+          </PremiumGate>
         </div>
       )}
 
