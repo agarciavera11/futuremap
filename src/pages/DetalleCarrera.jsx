@@ -3,6 +3,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { getCareerById } from '../data/careers'
 import { getUniversitiesForCareer } from '../data/universities'
+import { getUniversityCareerProgram } from '../data/universityPrograms'
+import { getCareerGradient, getCareerIcon } from '../utils/placeholders'
 
 export default function DetalleCarrera() {
   const { id } = useParams()
@@ -30,16 +32,12 @@ export default function DetalleCarrera() {
         </div>
 
         {/* Cover */}
-        <div className="relative h-72 sm:h-80 overflow-hidden bg-gradient-to-br from-primary to-primary/70">
+        <div className="relative h-72 sm:h-80 overflow-hidden" style={{ background: getCareerGradient(career.id) }}>
           {career.image ? (
             <img src={career.image} alt={career.name} className="absolute inset-0 w-full h-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" strokeOpacity="0.15" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
+              <span className="text-7xl opacity-30">{getCareerIcon(career.id)}</span>
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
@@ -48,10 +46,10 @@ export default function DetalleCarrera() {
             <div className="flex items-center gap-2 mb-4">
               <span className={`text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full ${
                 career.demand === 'Alta Demanda' ? 'bg-accent text-white' : 'bg-white/20 text-white backdrop-blur-sm'
-              }`}>
+              }`} title="Nivel de demanda de profesionales en el mercado laboral ecuatoriano">
                 {career.demand}
               </span>
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-full" title="Crecimiento promedio anual de empleo en esta área">
                 <TrendUpIcon />
                 {career.growth}
               </span>
@@ -76,6 +74,7 @@ export default function DetalleCarrera() {
               <p className="text-xs font-bold uppercase tracking-widest text-muted mb-3">
                 Habilidades y Competencias
               </p>
+              <p className="text-muted text-xs mb-3">Estas son las aptitudes clave que desarrollarás durante la carrera y que el mercado laboral valora más.</p>
               <div className="flex flex-wrap gap-2">
                 {career.skills.map(skill => (
                   <span key={skill} className="bg-surface text-primary text-sm font-medium px-3.5 py-1.5 rounded-full">
@@ -142,12 +141,21 @@ export default function DetalleCarrera() {
 
           {/* Universidades */}
           <section>
-            <h2 className="text-2xl font-black text-primary mb-8">Universidades</h2>
+            <h2 className="text-2xl font-black text-primary mb-2">Universidades</h2>
+            <p className="text-muted text-sm mb-8">Cada universidad tiene su propio foro con opiniones de estudiantes y egresados verificados.</p>
             {universities.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {universities.map(uni => (
-                  <UniversityCard key={uni.id} university={uni} careerId={career.id} />
-                ))}
+                {universities.map(uni => {
+                  const program = getUniversityCareerProgram(uni.id, career.id)
+                  return (
+                    <UniversityCard
+                      key={uni.id}
+                      university={uni}
+                      careerId={career.id}
+                      rating={program?.rating}
+                    />
+                  )
+                })}
               </div>
             ) : (
               <p className="text-muted">Aún no tenemos universidades registradas para esta carrera.</p>
@@ -161,7 +169,7 @@ export default function DetalleCarrera() {
   )
 }
 
-function UniversityCard({ university, careerId }) {
+function UniversityCard({ university, careerId, rating }) {
   return (
     <Link
       to={`/carreras/${careerId}/${university.id}`}
@@ -171,12 +179,11 @@ function UniversityCard({ university, careerId }) {
         {university.cardImage ? (
           <img src={university.cardImage} alt={university.name} className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-surface-2">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A8DA0" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <path d="m21 15-5-5L5 21" />
-            </svg>
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{ background: `linear-gradient(135deg, ${getUniversityColor(university.id)}, ${getUniversityColor(university.id)}dd)` }}
+          >
+            <span className="text-white text-2xl font-black opacity-60">{getInitials(university.name)}</span>
           </div>
         )}
         <span className="absolute top-2.5 left-2.5 bg-white text-primary text-[11px] font-bold px-2 py-1 rounded-full shadow-sm">
@@ -186,9 +193,18 @@ function UniversityCard({ university, careerId }) {
       <div className="p-4">
         <h3 className="text-primary font-bold leading-snug mb-0.5">{university.name}</h3>
         <p className="text-muted text-sm mb-2">{university.city}</p>
-        <p className="text-xs text-muted">
+        <p className="text-xs text-muted mb-2">
           Aceptación <span className="text-accent font-bold">{university.acceptance}%</span>
         </p>
+        {rating && (
+          <div className="flex items-center gap-1.5 text-xs text-muted pt-2 border-t border-gray-100">
+            <span className="text-accent font-bold">{rating.average}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#C4892A" stroke="#C4892A" strokeWidth="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span className="text-green-600 font-semibold">{rating.total} opiniones</span>
+          </div>
+        )}
       </div>
     </Link>
   )

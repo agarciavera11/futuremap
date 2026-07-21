@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 function TabletMockup() {
   return (
     <div className="relative w-72 mx-auto">
@@ -137,16 +135,6 @@ export default function Hero() {
               Nuestra prueba vocacional cierra la brecha entre tus talentos
               y las oportunidades laborales del mañana.
             </p>
-
-            {/* CTA button */}
-            <div className="flex flex-wrap items-center gap-4 mb-9">
-              <Link to="/test" className="bg-primary text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-3 hover:bg-primary/90 active:scale-95 transition-all duration-150 shadow-lg shadow-primary/20">
-                Empieza un Test
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </Link>
-            </div>
 
             {/* Trust signals */}
             <div className="flex items-center gap-6">

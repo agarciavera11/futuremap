@@ -1,14 +1,18 @@
 import { useState } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link, Navigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import PremiumGate from '../components/PremiumGate'
 import { getUniversityCareerProgram } from '../data/universityPrograms'
+import { getUniversityColor, getInitials } from '../utils/placeholders'
 
 const AVATAR_COLORS = ['#0D2B45', '#C4892A', '#2F6F5E', '#7A4FA0']
 
 export default function UniversidadPrograma() {
   const { careerId, universityId } = useParams()
-  const [tab, setTab] = useState('malla')
+  const [searchParams] = useSearchParams()
+  const initialTab = searchParams.get('tab') === 'malla' ? 'malla' : 'foro'
+  const [tab, setTab] = useState(initialTab)
 
   const program = getUniversityCareerProgram(universityId, careerId)
   if (!program) {
@@ -47,7 +51,12 @@ export default function UniversidadPrograma() {
                 {university.logo ? (
                   <img src={university.logo} alt={university.name} className="w-full h-full object-contain p-2" />
                 ) : (
-                  <BuildingIcon />
+                  <div
+                    className="w-full h-full flex items-center justify-center"
+                    style={{ background: getUniversityColor(university.id) }}
+                  >
+                    <span className="text-white text-lg font-black">{getInitials(university.name)}</span>
+                  </div>
                 )}
               </div>
               <div>
@@ -92,22 +101,14 @@ export default function UniversidadPrograma() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-            <StatCard icon={<ClockStatIcon />} label="Duración" value={`${years} Años`} />
-            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax}`} small />
-            <StatCard icon={<TargetStatIcon />} label="Empleabilidad" value={`${employability}%`} />
-            <StatCard icon={<WarningStatIcon />} label="Dificultad" value={difficulty} valueClass={difficultyClass} />
+            <StatCard icon={<ClockStatIcon />} label="Duración" value={`${years} Años`} tip="Tiempo total estimado para completar la carrera" />
+            <StatCard icon={<MoneyIcon />} label="Salario Inicial" value={`$${salaryMin} - $${salaryMax} / mes`} small tip="Rango salarial mensual estimado para egresados recientes" />
+            <StatCard icon={<TargetStatIcon />} label="Empleabilidad" value={`${employability}%`} tip="% de egresados que consiguen empleo en menos de 1 año" />
+            <StatCard icon={<WarningStatIcon />} label="Dificultad" value={difficulty} valueClass={difficultyClass} tip="Nivel de exigencia académica según opiniones de estudiantes" />
           </div>
 
           {/* Tabs */}
           <div className="flex gap-8 border-b border-gray-200 mb-8">
-            <button
-              onClick={() => setTab('malla')}
-              className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
-                tab === 'malla' ? 'text-primary border-primary' : 'text-muted border-transparent hover:text-primary'
-              }`}
-            >
-              Plan de Estudios y Malla
-            </button>
             <button
               onClick={() => setTab('foro')}
               className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
@@ -116,9 +117,17 @@ export default function UniversidadPrograma() {
             >
               Foro y Experiencias Reales
             </button>
+            <button
+              onClick={() => setTab('malla')}
+              className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
+                tab === 'malla' ? 'text-primary border-primary' : 'text-muted border-transparent hover:text-primary'
+              }`}
+            >
+              Plan de Estudios y Malla
+            </button>
           </div>
 
-          {tab === 'malla' ? <MallaTab curriculum={curriculum} /> : <ForoTab rating={rating} testimonials={testimonials} />}
+          {tab === 'foro' ? <ForoTab rating={rating} testimonials={testimonials} /> : <MallaTab curriculum={curriculum} />}
         </div>
       </main>
 
@@ -127,9 +136,9 @@ export default function UniversidadPrograma() {
   )
 }
 
-function StatCard({ icon, label, value, valueClass = 'text-primary', small = false }) {
+function StatCard({ icon, label, value, valueClass = 'text-primary', small = false, tip }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-4 text-center">
+    <div className="bg-white rounded-2xl border border-gray-100 p-4 text-center" title={tip}>
       <div className="flex justify-center mb-1.5 text-muted">{icon}</div>
       <p className="text-[11px] text-muted mb-1">{label}</p>
       <p className={`font-black ${small ? 'text-base' : 'text-lg'} ${valueClass}`}>{value}</p>
@@ -141,7 +150,10 @@ function MallaTab({ curriculum }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="text-xl font-black text-primary">Malla Curricular por Niveles</h2>
+        <div>
+          <h2 className="text-xl font-black text-primary">Malla Curricular por Niveles</h2>
+          <p className="text-muted text-xs mt-1">Plan de estudios organizado por semestres. Los créditos indican la carga académica de cada materia.</p>
+        </div>
         <div className="flex items-center gap-4 text-xs text-muted">
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-red-500 inline-block" />Alta dificultad</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500 inline-block" />Requisito superado</span>
@@ -187,6 +199,32 @@ function MallaTab({ curriculum }) {
 }
 
 function ForoTab({ rating, testimonials }) {
+  const [showForm, setShowForm] = useState(false)
+  const [formRating, setFormRating] = useState(0)
+  const [formText, setFormText] = useState('')
+  const [formSent, setFormSent] = useState(false)
+  const [sortBy, setSortBy] = useState('recientes')
+  const [sortOpen, setSortOpen] = useState(false)
+
+  const sortedTestimonials = [...testimonials].sort((a, b) => {
+    if (sortBy === 'utiles') return b.helpful - a.helpful
+    if (sortBy === 'rating') return b.rating - a.rating
+    return 0
+  })
+
+  const sortLabels = { recientes: 'Más recientes', utiles: 'Más útiles', rating: 'Mejor valorados' }
+
+  const handleSubmitTestimonial = () => {
+    if (!formRating || !formText.trim()) return
+    setFormSent(true)
+    setTimeout(() => {
+      setFormSent(false)
+      setShowForm(false)
+      setFormRating(0)
+      setFormText('')
+    }, 2500)
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -213,7 +251,10 @@ function ForoTab({ rating, testimonials }) {
               </div>
             ))}
           </div>
-          <button className="w-full border border-gray-200 rounded-xl py-2.5 text-sm font-semibold text-primary hover:bg-surface transition-colors flex items-center justify-center gap-2">
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="w-full border border-gray-200 rounded-xl py-2.5 text-sm font-semibold text-primary hover:bg-surface transition-colors flex items-center justify-center gap-2"
+          >
             <DocIcon color="#0D2B45" /> Dejar un testimonio
           </button>
         </div>
@@ -221,8 +262,28 @@ function ForoTab({ rating, testimonials }) {
         <div className="bg-primary rounded-2xl p-6 text-white">
           <h3 className="font-bold mb-2">Comunidad Verificada</h3>
           <p className="text-white/70 text-sm leading-relaxed mb-4">
-            Todas las reseñas son de estudiantes con matrícula vigente o egresados con título validado.
+            Todas las reseñas provienen de personas reales. Así verificamos su identidad:
           </p>
+          <ul className="space-y-3 mb-4">
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Matrícula vigente verificada con la institución</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Título validado por la universidad (para egresados)</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <span className="text-white/80 text-xs leading-snug">Reseñas moderadas por nuestro equipo antes de publicarse</span>
+            </li>
+          </ul>
           <div className="flex -space-x-2">
             {AVATAR_COLORS.map((color, i) => (
               <div
@@ -240,17 +301,93 @@ function ForoTab({ rating, testimonials }) {
         </div>
       </div>
 
+      {showForm && (
+        <div className="lg:col-span-3">
+          <PremiumGate featureName="Publicar testimonios verificados">
+            <div className="bg-white rounded-2xl border border-gray-100 p-6">
+              {formSent ? (
+            <div className="text-center py-6">
+              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <p className="text-green-700 font-bold">Testimonio enviado</p>
+              <p className="text-green-600/70 text-sm mt-1">Aparecerá tras moderación. ¡Gracias!</p>
+            </div>
+          ) : (
+            <>
+              <h4 className="font-bold text-primary mb-3">Deja tu testimonio</h4>
+              <div className="mb-3">
+                <p className="text-xs text-muted mb-1.5">Tu calificación:</p>
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map(n => (
+                    <button
+                      key={n}
+                      onClick={() => setFormRating(n)}
+                      className="transition-colors"
+                    >
+                      <Stars value={n <= formRating ? n : 0} size={18} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <textarea
+                value={formText}
+                onChange={e => setFormText(e.target.value)}
+                rows={3}
+                placeholder="Cuéntanos tu experiencia con esta carrera..."
+                className="w-full border border-gray-200 rounded-xl p-3 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30 resize-none"
+              />
+              <div className="flex justify-end gap-2 mt-3">
+                <button
+                  onClick={() => { setShowForm(false); setFormRating(0); setFormText('') }}
+                  className="px-4 py-2 rounded-xl text-sm text-muted hover:text-primary transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleSubmitTestimonial}
+                  disabled={!formRating || !formText.trim()}
+                  className="px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40"
+                >
+                  Enviar
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+          </PremiumGate>
+        </div>
+      )}
+
       <div className="lg:col-span-2">
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-bold text-primary">{testimonials.length} Testimonios</h3>
-          <span className="text-xs text-muted flex items-center gap-1">
-            Ordenar por: <span className="font-semibold text-primary">Más recientes</span>
-            <ChevronDownIcon />
-          </span>
+          <div className="relative">
+            <button
+              onClick={() => setSortOpen(!sortOpen)}
+              className="text-xs text-muted flex items-center gap-1 hover:text-primary transition-colors"
+            >
+              Ordenar por: <span className="font-semibold text-primary">{sortLabels[sortBy]}</span>
+              <ChevronDownIcon />
+            </button>
+            {sortOpen && (
+              <div className="absolute right-0 top-full mt-1 bg-white border border-gray-100 rounded-xl shadow-lg z-10 py-1 min-w-[160px]">
+                {Object.entries(sortLabels).map(([key, label]) => (
+                  <button
+                    key={key}
+                    onClick={() => { setSortBy(key); setSortOpen(false) }}
+                    className={`w-full text-left px-3 py-2 text-xs hover:bg-surface transition-colors ${sortBy === key ? 'text-primary font-semibold' : 'text-muted'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div className="space-y-4">
-          {testimonials.map((t, i) => (
-            <TestimonialCard key={i} testimonial={t} />
+          {sortedTestimonials.map((t, i) => (
+            <TestimonialCard key={i} testimonial={t} index={i} />
           ))}
         </div>
       </div>
@@ -258,8 +395,42 @@ function ForoTab({ rating, testimonials }) {
   )
 }
 
-function TestimonialCard({ testimonial }) {
+function TestimonialCard({ testimonial, index }) {
   const initial = testimonial.role.trim().charAt(0).toUpperCase()
+  const [showReply, setShowReply] = useState(false)
+  const [replyText, setReplyText] = useState('')
+  const [sent, setSent] = useState(false)
+  const [helpfulCount, setHelpfulCount] = useState(testimonial.helpful)
+  const [voted, setVoted] = useState(() => {
+    try {
+      const votes = JSON.parse(localStorage.getItem('fm_helpful_votes') || '[]')
+      return votes.includes(index)
+    } catch { return false }
+  })
+
+  const toggleHelpful = () => {
+    try {
+      const votes = JSON.parse(localStorage.getItem('fm_helpful_votes') || '[]')
+      if (voted) {
+        const next = votes.filter(i => i !== index)
+        localStorage.setItem('fm_helpful_votes', JSON.stringify(next))
+        setHelpfulCount(c => c - 1)
+      } else {
+        votes.push(index)
+        localStorage.setItem('fm_helpful_votes', JSON.stringify(votes))
+        setHelpfulCount(c => c + 1)
+      }
+    } catch { /* ignore */ }
+    setVoted(v => !v)
+  }
+
+  const handleSendReply = () => {
+    if (!replyText.trim()) return
+    setSent(true)
+    setReplyText('')
+    setTimeout(() => { setSent(false); setShowReply(false) }, 2000)
+  }
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-5">
       <div className="flex items-start justify-between mb-3 gap-3">
@@ -278,11 +449,45 @@ function TestimonialCard({ testimonial }) {
       </div>
       <p className="text-muted text-sm leading-relaxed mb-3">{testimonial.text}</p>
       <div className="flex items-center gap-4 text-xs text-muted">
-        <button className="flex items-center gap-1.5 hover:text-primary transition-colors">
-          <ThumbsUpIcon /> Esta reseña me fue útil ({testimonial.helpful})
+        <button
+          onClick={toggleHelpful}
+          className={`flex items-center gap-1.5 transition-colors ${voted ? 'text-accent font-semibold' : 'hover:text-primary'}`}
+        >
+          <ThumbsUpIcon /> Esta reseña me fue útil ({helpfulCount})
+        </button>
+        <button
+          onClick={() => setShowReply(!showReply)}
+          className="flex items-center gap-1.5 hover:text-primary transition-colors"
+        >
+          <ReplyIcon /> Responder
         </button>
         <span>{testimonial.timeAgo}</span>
       </div>
+
+      {showReply && (
+        <div className="mt-4 pt-4 border-t border-gray-100">
+          {sent ? (
+            <p className="text-green-600 text-sm font-medium">Respuesta enviada (aparecerá tras moderación).</p>
+          ) : (
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={replyText}
+                onChange={e => setReplyText(e.target.value)}
+                placeholder="Escribe tu respuesta..."
+                className="flex-1 bg-surface border border-gray-200 rounded-xl px-3.5 py-2 text-sm text-primary placeholder:text-muted outline-none focus:border-primary transition-colors"
+                onKeyDown={e => e.key === 'Enter' && handleSendReply()}
+              />
+              <button
+                onClick={handleSendReply}
+                className="bg-primary text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-primary/90 active:scale-95 transition-all duration-150"
+              >
+                Enviar
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -361,7 +566,7 @@ function MoneyIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8DA0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="6" width="20" height="12" rx="2" />
-      <circle cx="12" cy="12" r="3" />
+      <text x="12" y="15.5" textAnchor="middle" fill="#7A8DA0" stroke="none" fontSize="9" fontWeight="bold" fontFamily="Inter, sans-serif">$</text>
     </svg>
   )
 }
@@ -425,6 +630,15 @@ function ThumbsUpIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M7 10v12" />
       <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+    </svg>
+  )
+}
+
+function ReplyIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 14 4 9 9 4" />
+      <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
     </svg>
   )
 }

@@ -2,6 +2,8 @@ import { Navigate, Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import CareerImage from '../components/CareerImage'
+import PremiumGate from '../components/PremiumGate'
+import { useBookmarks } from '../context/BookmarksContext'
 import {
   questions,
   ANSWERS_STORAGE_KEY,
@@ -65,23 +67,34 @@ export default function Resultados() {
               Resumen de Resultados
             </h1>
             <div className="w-14 h-1 bg-accent rounded-full mx-auto mb-5" />
-            <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed mb-6">
               Tu perfil destaca por una combinación excepcional de {dim1.label.toLowerCase()} y{' '}
               {dim2.label.toLowerCase()}. Este reporte detalla tus fortalezas y las trayectorias
               profesionales con mayor afinidad.
             </p>
+            <button
+              onClick={() => {
+                sessionStorage.removeItem(ANSWERS_STORAGE_KEY)
+                window.location.href = '/test'
+              }}
+              className="text-sm text-muted hover:text-primary transition-colors underline underline-offset-2"
+            >
+              Repetir el test
+            </button>
           </div>
 
           {/* Dimensiones del Perfil */}
           <section className="mb-16">
-            <h2 className="text-2xl font-black text-primary mb-8">Dimensiones del Perfil</h2>
+            <h2 className="text-2xl font-black text-primary mb-2">Dimensiones del Perfil</h2>
+            <p className="text-muted text-sm mb-8">Cada dimensión mide una faceta clave de tu personalidad vocational según tus respuestas.</p>
             <div className="space-y-6">
               {dimensionScores.map(d => (
                 <div key={d.id}>
-                  <div className="flex justify-between mb-2 text-sm font-semibold">
+                  <div className="flex justify-between mb-1 text-sm font-semibold">
                     <span className="text-primary">{d.label}</span>
                     <span className="text-muted">{d.pct}%</span>
                   </div>
+                  <p className="text-muted text-xs mb-2 leading-relaxed">{d.description}</p>
                   <div className="h-2.5 bg-surface-2 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${d.barColor} transition-all duration-700 ease-out`}
@@ -105,11 +118,12 @@ export default function Resultados() {
           </section>
 
           {/* Análisis Personalizado */}
-          <section className="relative overflow-hidden bg-white rounded-3xl shadow-[0_10px_40px_-15px_rgba(13,43,69,0.15)] border border-gray-100 p-8 sm:p-10">
-            <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-surface-2/60 blur-2xl" aria-hidden="true" />
-            <h2 className="relative text-2xl font-black text-primary mb-8">
-              Análisis Personalizado del Reporte
-            </h2>
+          <PremiumGate featureName="Análisis detallado del reporte">
+            <section className="relative overflow-hidden bg-white rounded-3xl shadow-[0_10px_40px_-15px_rgba(13,43,69,0.15)] border border-gray-100 p-8 sm:p-10">
+              <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-surface-2/60 blur-2xl" aria-hidden="true" />
+              <h2 className="relative text-2xl font-black text-primary mb-8">
+                Análisis Personalizado del Reporte
+              </h2>
             <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6">
               <AnalysisCard
                 title={`${dim1.label} (${dim1.pct}%)`}
@@ -133,6 +147,43 @@ export default function Resultados() {
               />
             </div>
           </section>
+          </PremiumGate>
+
+          {/* Descargar Reporte */}
+          <div className="mt-10 text-center">
+            <PremiumGate featureName="Reporte PDF detallado">
+              <button
+                onClick={() => {
+                  const blob = new Blob([
+                    `REPORTE VOCACIONAL - FUTUREMAP\n${'='.repeat(40)}\n\n` +
+                    `Fecha: ${new Date().toLocaleDateString('es-EC')}\n\n` +
+                    `PERFIL VOCACIONAL\n${'-'.repeat(20)}\n` +
+                    dimensionScores.map(d => `${d.label}: ${d.pct}%`).join('\n') + '\n\n' +
+                    `DIMENSIONES DESTACADAS\n${'-'.repeat(20)}\n` +
+                    `1. ${dim1.label} (${dim1.pct}%)\n   ${dim1.description}\n\n` +
+                    `2. ${dim2.label} (${dim2.pct}%)\n   ${dim2.description}\n\n` +
+                    `CARRERAS RECOMENDADAS\n${'-'.repeat(20)}\n` +
+                    topCareers.map((c, i) => `${i + 1}. ${c.name} — Match: ${c.match}%\n   ${c.tagline}`).join('\n\n') + '\n\n' +
+                    `TRATOS DESTACADOS\n${'-'.repeat(20)}\n` +
+                    `${traitSocial.title}: ${traitSocial.text}\n\n` +
+                    `${traitLead.title}: ${traitLead.text}\n`
+                  ], { type: 'text/plain;charset=utf-8' })
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = 'reporte-vocacional-futuremap.txt'
+                  a.click()
+                  URL.revokeObjectURL(url)
+                }}
+                className="inline-flex items-center gap-2 bg-primary text-white text-sm font-bold px-6 py-3 rounded-xl hover:bg-primary/90 transition-colors"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Descargar reporte
+              </button>
+            </PremiumGate>
+          </div>
         </div>
       </main>
 
@@ -142,6 +193,9 @@ export default function Resultados() {
 }
 
 function CareerCard({ career }) {
+  const { isBookmarked, toggleBookmark } = useBookmarks()
+  const saved = isBookmarked(career.id)
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
       <div className="relative h-36">
@@ -160,8 +214,12 @@ function CareerCard({ career }) {
         <p className="text-muted text-sm leading-relaxed mb-4 flex-1">{career.tagline}</p>
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
           <Link to={`/carreras/${career.id}`} className="text-primary text-sm font-semibold hover:underline">Detalles</Link>
-          <button aria-label="Guardar" className="text-muted hover:text-primary transition-colors">
-            <BookmarkIcon />
+          <button
+            aria-label={saved ? 'Quitar de guardados' : 'Guardar'}
+            onClick={() => toggleBookmark(career.id)}
+            className={`transition-colors ${saved ? 'text-accent' : 'text-muted hover:text-primary'}`}
+          >
+            <BookmarkIcon filled={saved} />
           </button>
         </div>
       </div>
@@ -188,9 +246,9 @@ function TargetIcon() {
   )
 }
 
-function BookmarkIcon() {
+function BookmarkIcon({ filled }) {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
     </svg>
   )
