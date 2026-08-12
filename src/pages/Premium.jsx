@@ -29,7 +29,6 @@ function StarIcon() {
 
 export default function Premium() {
   const { isPremium, activatePremium } = usePremium()
-  const [billing, setBilling] = useState('monthly')
   const [showCheckout, setShowCheckout] = useState(false)
   const [processing, setProcessing] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -78,31 +77,13 @@ export default function Premium() {
             Desbloquea todo tu potencial
           </h1>
           <p className="text-white/60 text-sm max-w-lg mx-auto">
-            Compara carreras, genera reportes detallados y accede a benchmarks exclusivos para tomar la mejor decisión.
+            Compara carreras, genera reportes detallados y accede para siempre a benchmarks exclusivos con un solo pago.
           </p>
         </div>
       </div>
 
-      {/* Billing toggle */}
-      <div className="flex justify-center mt-8 mb-2">
-        <div className="bg-white rounded-xl border border-gray-100 p-1 flex gap-1">
-          <button
-            onClick={() => setBilling('monthly')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${billing === 'monthly' ? 'bg-primary text-white' : 'text-muted hover:text-primary'}`}
-          >
-            Mensual
-          </button>
-          <button
-            onClick={() => setBilling('yearly')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${billing === 'yearly' ? 'bg-primary text-white' : 'text-muted hover:text-primary'}`}
-          >
-            Anual <span className="text-accent">-33%</span>
-          </button>
-        </div>
-      </div>
-
       {/* Plans */}
-      <div className="max-w-4xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="max-w-4xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Free */}
         <div className="bg-white rounded-2xl border border-gray-100 p-8">
           <h3 className="text-lg font-black text-primary mb-1">Gratuito</h3>
@@ -130,17 +111,12 @@ export default function Premium() {
             Popular
           </span>
           <h3 className="text-lg font-black text-primary mb-1">Premium</h3>
-          <p className="text-muted text-sm mb-5">Para decidir con confianza</p>
+          <p className="text-muted text-sm mb-5">Acceso permanente, sin suscripciones</p>
           <p className="text-4xl font-black text-primary mb-1">
-            ${billing === 'monthly' ? PLANS.premium.price : PLANS.premium.yearlyPrice}
+            ${PLANS.premium.price}
           </p>
-          <p className="text-muted text-xs mb-6">
-            por {billing === 'monthly' ? 'mes' : 'año'}
-            {billing === 'yearly' && (
-              <span className="text-accent font-semibold ml-2">
-                Ahorras ${(PLANS.premium.price * 12 - PLANS.premium.yearlyPrice).toFixed(2)}/año
-              </span>
-            )}
+          <p className="text-accent font-semibold text-xs mb-6">
+            Pago único · acceso de por vida
           </p>
           <ul className="space-y-3 mb-8">
             {PLANS.premium.features.map((f, i) => (
@@ -154,7 +130,7 @@ export default function Premium() {
             onClick={() => setShowCheckout(true)}
             className="block w-full bg-accent text-white rounded-xl py-3 text-sm font-bold text-center hover:bg-accent/90 transition-colors"
           >
-            {billing === 'monthly' ? 'Suscribirme mensual' : `Suscribirme anual — $${PLANS.premium.yearlyPrice}`}
+            Comprar Premium — ${PLANS.premium.price}
           </button>
         </div>
       </div>
@@ -175,20 +151,23 @@ export default function Premium() {
               <>
                 <h3 className="text-lg font-black text-primary mb-1">Resumen de compra</h3>
                 <p className="text-muted text-sm mb-5">
-                  Plan Premium — {billing === 'monthly' ? `$${PLANS.premium.price}/mes` : `$${PLANS.premium.yearlyPrice}/año`}
+                  Premium de por vida — pago único
                 </p>
                 <div className="bg-surface rounded-xl p-4 mb-5">
                   <div className="flex justify-between text-sm mb-2">
                     <span className="text-muted">Plan</span>
-                    <span className="font-semibold text-primary">Premium</span>
+                    <span className="font-semibold text-primary">Premium permanente</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted">Total</span>
                     <span className="font-bold text-primary">
-                      ${billing === 'monthly' ? PLANS.premium.price : PLANS.premium.yearlyPrice}
+                      ${PLANS.premium.price}
                     </span>
                   </div>
                 </div>
+                <p className="text-muted text-xs text-center mb-5">
+                  Sin renovaciones ni cargos recurrentes.
+                </p>
                 <div className="space-y-3 mb-6">
                   <input
                     type="email"
@@ -204,12 +183,12 @@ export default function Premium() {
                     <input
                       type="text"
                       placeholder="MM/AA"
-                      className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30"
+                      className="min-w-0 flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30"
                     />
                     <input
                       type="text"
                       placeholder="CVV"
-                      className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30"
+                      className="min-w-0 flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-primary placeholder:text-muted/50 focus:outline-none focus:border-primary/30"
                     />
                   </div>
                 </div>

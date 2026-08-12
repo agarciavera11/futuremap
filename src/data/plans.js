@@ -18,10 +18,9 @@ export const PLANS = {
   premium: {
     id: 'premium',
     name: 'Premium',
-    price: 4.99,
-    period: 'mes',
-    yearlyPrice: 39.99,
-    yearlyPeriod: 'año',
+    price: 39.99,
+    paymentType: 'one-time',
+    access: 'lifetime',
     features: [
       { text: 'Todo lo del plan Gratuito', included: true },
       { text: 'Universidades guardadas ilimitadas', included: true },
