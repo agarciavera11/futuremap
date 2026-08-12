@@ -18,7 +18,7 @@ export const PLANS = {
   premium: {
     id: 'premium',
     name: 'Premium',
-    price: 39.99,
+    price: 4.99,
     paymentType: 'one-time',
     access: 'lifetime',
     features: [
