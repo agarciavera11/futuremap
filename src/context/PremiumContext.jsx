@@ -1,23 +1,42 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import { useAuth } from './AuthContext'
 
 const PremiumContext = createContext(null)
+const PREMIUM_USERS_KEY = 'fm_premium_users'
+
+function getPremiumUserIds() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(PREMIUM_USERS_KEY))
+    return Array.isArray(stored) ? stored : []
+  } catch { return [] }
+}
 
 export function PremiumProvider({ children }) {
-  const [isPremium, setIsPremium] = useState(() => {
-    try {
-      return localStorage.getItem('fm_premium') === 'true'
-    } catch { return false }
-  })
+  const { user } = useAuth()
+  const [premiumUserIds, setPremiumUserIds] = useState(getPremiumUserIds)
+  const isPremium = Boolean(user && premiumUserIds.includes(user.id))
 
   const activatePremium = useCallback(() => {
-    localStorage.setItem('fm_premium', 'true')
-    setIsPremium(true)
-  }, [])
+    if (!user) return false
+
+    setPremiumUserIds(current => {
+      if (current.includes(user.id)) return current
+      const updated = [...current, user.id]
+      localStorage.setItem(PREMIUM_USERS_KEY, JSON.stringify(updated))
+      return updated
+    })
+    return true
+  }, [user])
 
   const deactivatePremium = useCallback(() => {
-    localStorage.removeItem('fm_premium')
-    setIsPremium(false)
-  }, [])
+    if (!user) return
+
+    setPremiumUserIds(current => {
+      const updated = current.filter(id => id !== user.id)
+      localStorage.setItem(PREMIUM_USERS_KEY, JSON.stringify(updated))
+      return updated
+    })
+  }, [user])
 
   return (
     <PremiumContext.Provider value={{ isPremium, activatePremium, deactivatePremium }}>

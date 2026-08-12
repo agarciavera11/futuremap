@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePremium } from '../context/PremiumContext'
+import { useAuth } from '../context/AuthContext'
 import { PLANS } from '../data/plans'
+import AuthModal from '../components/AuthModal'
 
 function CheckIcon() {
   return (
@@ -29,6 +31,8 @@ function StarIcon() {
 
 export default function Premium() {
   const { isPremium, activatePremium } = usePremium()
+  const { user } = useAuth()
+  const [authOpen, setAuthOpen] = useState(false)
   const [showCheckout, setShowCheckout] = useState(false)
   const [processing, setProcessing] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -127,10 +131,10 @@ export default function Premium() {
             ))}
           </ul>
           <button
-            onClick={() => setShowCheckout(true)}
+            onClick={() => user ? setShowCheckout(true) : setAuthOpen(true)}
             className="block w-full bg-accent text-white rounded-xl py-3 text-sm font-bold text-center hover:bg-accent/90 transition-colors"
           >
-            Comprar Premium — ${PLANS.premium.price}
+            {user ? `Comprar Premium — $${PLANS.premium.price}` : 'Inicia sesión para comprar'}
           </button>
         </div>
       </div>
@@ -210,6 +214,7 @@ export default function Premium() {
           </div>
         </div>
       )}
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </div>
   )
 }

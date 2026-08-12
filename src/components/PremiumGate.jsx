@@ -1,8 +1,10 @@
 import { usePremium } from '../context/PremiumContext'
+import { useAuth } from '../context/AuthContext'
 import { Link } from 'react-router-dom'
 
 export default function PremiumGate({ children, featureName }) {
   const { isPremium } = usePremium()
+  const { user } = useAuth()
 
   if (isPremium) return children
 
@@ -19,12 +21,16 @@ export default function PremiumGate({ children, featureName }) {
             </svg>
           </div>
           <p className="text-primary font-bold text-sm mb-1">{featureName}</p>
-          <p className="text-muted text-xs mb-4">Función exclusiva del plan Premium</p>
+          <p className="text-muted text-xs mb-4">
+            {user
+              ? 'Función exclusiva del plan Premium'
+              : 'Inicia sesión y activa Premium para acceder'}
+          </p>
           <Link
             to="/premium"
             className="inline-block bg-accent text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-accent/90 transition-colors"
           >
-            Desbloquear Premium
+            {user ? 'Desbloquear Premium' : 'Iniciar sesión para desbloquear'}
           </Link>
         </div>
       </div>
